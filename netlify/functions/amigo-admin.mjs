@@ -1,6 +1,6 @@
 import {
   amigoStore, readState, updateState, seenIds, isOrganizer, cleanName, sameName, newId, pairKey,
-  drawAssignments, newCodes, MAX_PEOPLE, ID_RE,
+  drawAssignments, newCodes, seal, makeBackup, readBackup, MAX_PEOPLE, ID_RE,
 } from '../lib/amigo.mjs';
 import { json, fail, readJsonBody, NO_STORE } from '../lib/http.mjs';
 
@@ -20,7 +20,7 @@ function view(state, seen) {
 const no = (status, error, extra = {}) => ({ ok: false, status, error, ...extra });
 const clearDraw = (s) => { s.draw = null; s.drawnAt = null; return s; };
 
-function apply(s, body) {
+function apply(s, body, env) {
   const { action } = body;
   const person = (id) => (typeof id === 'string' && ID_RE.test(id) ? s.people.find((p) => p.id === id) : null);
 
@@ -77,7 +77,7 @@ function apply(s, body) {
     if (s.people.length < 3) return no(409, 'too-few');
     const draw = drawAssignments(s.people.map((p) => p.id), s.pairs);
     if (!draw) return no(409, 'impossible');
-    s.draw = draw; s.drawnAt = Date.now(); s.draws += 1;
+    s.draw = seal(draw, env, 'draw'); s.drawnAt = Date.now(); s.draws += 1;
     return { ok: true, state: s };
   }
   if (action === 'lock') {
@@ -86,12 +86,24 @@ function apply(s, body) {
     s.locked = true; s.lockedAt = Date.now();
     return { ok: true, state: s };
   }
+  if (action === 'restore') {
+    // Puts back a closed draw from a downloaded copy; the codes already sent work again.
+    const b = readBackup(body.backup, env);
+    if (!b) return no(400, 'bad-backup');
+    const back = new Set(Object.values(b.codes));
+    s.usedCodes = s.usedCodes.filter((c) => !back.has(c));
+    Object.assign(s, {
+      people: b.people, pairs: b.pairs, draw: b.draw, drawnAt: b.drawnAt, draws: Math.max(s.draws, b.draws || 0),
+      locked: true, lockedAt: b.lockedAt, codes: b.codes, round: s.round + 1,
+    });
+    return { ok: true, state: s };
+  }
   return no(400, 'invalid', { field: 'action' });
 }
 
 export default async (req) => {
   const env = process.env;
-  if (!env.AMIGO_KEY) return fail(503, 'not-configured');
+  if (!env.AMIGO_KEY || !env.AMIGO_SECRET) return fail(503, 'not-configured');
   if (!isOrganizer(req, env)) return fail(401, 'unauthorized');
   const store = amigoStore();
 
@@ -101,9 +113,14 @@ export default async (req) => {
   }
   if (req.method !== 'POST') return fail(405, 'method');
 
-  const parsed = await readJsonBody(req);
+  const parsed = await readJsonBody(req, 128 * 1024);
   if (!parsed.ok || !parsed.body || typeof parsed.body !== 'object') return fail(400, 'invalid');
-  const out = await updateState(store, (s) => apply(s, parsed.body));
+  if (parsed.body.action === 'backup') {
+    const { state } = await readState(store);
+    if (!state.locked) return fail(409, 'not-locked');
+    return json({ backup: makeBackup(state, env) }, { headers: NO_STORE });
+  }
+  const out = await updateState(store, (s) => apply(s, parsed.body, env));
   if (!out.ok) return fail(out.status, out.error, out.field ? { field: out.field } : {});
   return json(view(out.state, await seenIds(store, out.state)), { headers: NO_STORE });
 };

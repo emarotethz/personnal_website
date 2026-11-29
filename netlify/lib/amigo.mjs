@@ -1,5 +1,5 @@
 import { getStore } from '@netlify/blobs';
-import { randomInt, randomBytes, createHash, timingSafeEqual } from 'node:crypto';
+import { randomInt, randomBytes, createHash, timingSafeEqual, createCipheriv, createDecipheriv, hkdfSync } from 'node:crypto';
 
 export const MAX_PEOPLE = 60;
 export const MAX_NAME = 40;
@@ -137,6 +137,45 @@ export function newCodes(ids, used) {
     out[id] = c;
   }
   return out;
+}
+
+// ---- sealing ----
+// The draw and the backups are sealed with AMIGO_SECRET, a Netlify secret that can't be read back.
+// The label keeps a sealed draw from passing as a backup and the other way round.
+
+const sealKey = (env) => Buffer.from(hkdfSync('sha256', env.AMIGO_SECRET, 'amigo-secreto', 'seal', 32));
+
+export function seal(value, env, label) {
+  const iv = randomBytes(12);
+  const c = createCipheriv('aes-256-gcm', sealKey(env), iv).setAAD(Buffer.from(label));
+  const body = Buffer.concat([c.update(JSON.stringify(value), 'utf8'), c.final(), c.getAuthTag()]);
+  return `${iv.toString('base64url')}.${body.toString('base64url')}`;
+}
+
+export function unseal(str, env, label) {
+  try {
+    const [a, b, more] = String(str).split('.');
+    if (more !== undefined) return null;
+    const iv = Buffer.from(a, 'base64url'), body = Buffer.from(b, 'base64url');
+    const d = createDecipheriv('aes-256-gcm', sealKey(env), iv, { authTagLength: 16 }).setAAD(Buffer.from(label));
+    d.setAuthTag(body.subarray(-16));
+    return JSON.parse(Buffer.concat([d.update(body.subarray(0, -16)), d.final()]).toString('utf8'));
+  } catch { return null; }
+}
+
+const BACKUP_RE = /amigo1\.([\w-]+\.[\w-]+)/;
+
+export function makeBackup(state, env) {
+  const { people, pairs, draw, drawnAt, draws, lockedAt, codes } = state;
+  return `amigo1.${seal({ people, pairs, draw, drawnAt, draws, lockedAt, codes, at: Date.now() }, env, 'backup')}`;
+}
+
+export function readBackup(text, env) {
+  const m = BACKUP_RE.exec(String(text || ''));
+  const b = m && unseal(m[1], env, 'backup');
+  const ok = b && Array.isArray(b.people) && Array.isArray(b.pairs) && typeof b.draw === 'string'
+    && b.codes && typeof b.codes === 'object' && unseal(b.draw, env, 'draw');
+  return ok ? b : null;
 }
 
 // ---- access ----

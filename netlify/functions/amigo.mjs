@@ -1,4 +1,4 @@
-import { amigoStore, readState, CODE_RE, RATE_MAX, RATE_MS, ipKey, seenKey } from '../lib/amigo.mjs';
+import { amigoStore, readState, unseal, CODE_RE, RATE_MAX, RATE_MS, ipKey, seenKey } from '../lib/amigo.mjs';
 import { json, fail, readJsonBody, NO_STORE } from '../lib/http.mjs';
 
 // POST { code }: who that code's owner gives a present to, once the draw is closed.
@@ -10,6 +10,7 @@ export default async (req, context) => {
   if (!CODE_RE.test(code)) return fail(400, 'invalid');
 
   const env = process.env;
+  if (!env.AMIGO_SECRET) return fail(503, 'not-configured');
   const store = amigoStore();
   // netlify dev only: tests pick their own IP
   const ip = (env.NETLIFY_DEV === 'true' && req.headers.get('x-debug-ip')) || context?.ip;
@@ -27,9 +28,11 @@ export default async (req, context) => {
     await store.setJSON(rk, { n: rate.n + 1, since: rate.since });
     return fail(422, 'bad-code');
   }
+  const draw = unseal(state.draw, env, 'draw');
+  if (!draw) return fail(503, 'not-configured');
   const nameOf = (pid) => state.people.find((p) => p.id === pid)?.name || '';
   await store.setJSON(seenKey(state.round, id), { at: now });
-  return json({ name: nameOf(id), gives: nameOf(state.draw[id]) }, { headers: NO_STORE });
+  return json({ name: nameOf(id), gives: nameOf(draw[id]) }, { headers: NO_STORE });
 };
 
 export const config = { path: '/api/amigo' };

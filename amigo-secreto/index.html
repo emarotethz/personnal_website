@@ -160,6 +160,7 @@
   .confirm{margin-top:16px;border-left:2px solid var(--red);padding:4px 0 4px 14px}
   .confirm p{margin-bottom:10px;font-size:16px}
   .err{color:var(--red);min-height:1.4em;margin-top:10px;font-size:15px}
+  .note{color:var(--mute);font-size:16px;margin-bottom:14px;max-width:34em}
   .bye{margin-top:22px}
 
   @media (hover:hover){
@@ -304,7 +305,8 @@
       </div>
       <p class="err" id="drawErr" role="status"></p>
       <div id="sAgain" hidden>
-        <div class="acts"><button class="btn soft" id="againBtn" type="button">Empezar de nuevo</button></div>
+        <p class="note">Guarda una copia cifrada por si algo se borra. Nadie puede leerla, ni tú.</p>
+        <div class="acts"><button class="btn" id="copyBtn" type="button">Descargar copia</button><button class="btn soft" id="againBtn" type="button">Empezar de nuevo</button></div>
         <div class="confirm" id="againAsk" hidden>
           <p>Se borra el sorteo y los códigos de ahora dejan de funcionar.</p>
           <div class="acts"><button class="btn red" id="againYes" type="button">Empezar de nuevo</button><button class="btn soft" id="againNo" type="button">Cancelar</button></div>
@@ -313,7 +315,13 @@
     </section>
 
     <section>
-      <button class="btn soft sm" id="byeBtn" type="button">Salir de organizar</button>
+      <div class="acts"><button class="btn soft sm" id="restoreBtn" type="button">Restaurar copia</button><button class="btn soft sm" id="byeBtn" type="button">Salir de organizar</button></div>
+      <input type="file" id="restoreFile" hidden />
+      <div class="confirm" id="restoreAsk" hidden>
+        <p>Vuelve el sorteo de la copia con los mismos códigos. La lista de ahora se reemplaza.</p>
+        <div class="acts"><button class="btn red" id="restoreYes" type="button">Restaurar</button><button class="btn soft" id="restoreNo" type="button">Cancelar</button></div>
+      </div>
+      <p class="err" id="restoreErr" role="status"></p>
     </section>
   </div>
 
@@ -400,6 +408,8 @@
     'too-few': 'Hacen falta al menos 3 personas.', impossible: 'Con estas exclusiones no hay forma de sortear.',
     'not-drawn': 'Primero hay que sortear.', invalid: 'Revisa el nombre.', busy: 'Intenta otra vez.',
     'no-such-person': 'Esa persona ya no está.', 'no-such-pair': 'Eso ya no está.',
+    'bad-backup': 'Esa copia no sirve para este sorteo.', 'not-locked': 'El sorteo no está cerrado.',
+    'not-configured': 'Falta configurar la página.',
   };
 
   async function send(body) {
@@ -465,6 +475,8 @@
     $('count').textContent = n || '';
     $('addForm').hidden = locked;
     $('sAgain').hidden = !locked;
+    $('restoreBtn').hidden = locked;
+    if (locked) $('restoreAsk').hidden = true;
 
     // draw state
     const ds = $('drawState');
@@ -603,6 +615,38 @@
     $('againAsk').hidden = true;
     if (!r.ok && !r.auth) flash('drawErr', r.error);
   });
+
+  // Encrypted copy of the closed draw, to put back if something gets wiped.
+  const logout = () => { store.set(null); key = null; st = null; showGuest(); };
+  $('copyBtn').addEventListener('click', async () => {
+    const r = await send({ action: 'backup' });
+    if (r.auth) return logout();
+    if (!r.ok) return flash('drawErr', r.error);
+    const text = `Copia cifrada del amigo secreto, Navidad 2026. Nadie puede leerla.\nPara usarla, abre la página como organizador y toca "Restaurar copia".\n\n${r.body.backup}\n`;
+    const a = el('a');
+    a.href = URL.createObjectURL(new Blob([text], { type: 'text/plain' }));
+    a.download = 'amigo-secreto-copia.txt';
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+  });
+  let restoring = null;
+  $('restoreBtn').addEventListener('click', () => { $('restoreFile').value = ''; $('restoreFile').click(); });
+  $('restoreFile').addEventListener('change', async () => {
+    const f = $('restoreFile').files[0];
+    if (!f) return;
+    const m = /amigo1\.[\w-]+\.[\w-]+/.exec(f.size < 300000 ? await f.text() : '');
+    if (!m) { $('restoreAsk').hidden = true; return flash('restoreErr', 'Ese archivo no es una copia del sorteo.'); }
+    restoring = m[0]; flash('restoreErr', ''); $('restoreAsk').hidden = false;
+  });
+  $('restoreNo').addEventListener('click', () => { restoring = null; $('restoreAsk').hidden = true; });
+  $('restoreYes').addEventListener('click', async () => {
+    $('restoreAsk').hidden = true;
+    const r = await api({ action: 'restore', backup: restoring });
+    restoring = null;
+    if (!r.ok && !r.auth) flash('restoreErr', r.error);
+    else if (r.ok) $('sDraw').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
   $('byeBtn').addEventListener('click', () => { store.set(null); key = null; st = null; showGuest(); scrollTo(0, 0); });
 
   // refresh who has looked when coming back to the tab

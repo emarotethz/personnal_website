@@ -1,5 +1,6 @@
 import { check, section, finish, BASE, J } from './helpers.mjs';
 import { readFileSync } from 'node:fs';
+import { seal, unseal } from '../lib/amigo.mjs';
 
 const KEY = process.env.AMIGO_KEY || (readFileSync(new URL('../../.env', import.meta.url), 'utf8').match(/^AMIGO_KEY=(.*)$/m) || [])[1]?.trim();
 const ip = `10.${Math.floor(Math.random() * 250)}.${Math.floor(Math.random() * 250)}.${Math.floor(Math.random() * 250)}`;
@@ -15,6 +16,17 @@ async function look(code, from = ip) {
   return { status: r.status, body: await r.json() };
 }
 const ids = (v) => Object.fromEntries(v.people.map((p) => [p.name, p.id]));
+
+section('[sealing]');
+const env1 = { AMIGO_SECRET: 'one' }, sealed = seal({ a: 'b' }, env1, 'draw');
+check('round trip', unseal(sealed, env1, 'draw'), { a: 'b' });
+check('other label', unseal(sealed, env1, 'backup'), null);
+check('other secret', unseal(sealed, { AMIGO_SECRET: 'two' }, 'draw'), null);
+const [iv, body] = sealed.split('.'), raw = Buffer.from(body, 'base64url');
+check('short tag', unseal(`${iv}.${raw.subarray(0, -12).toString('base64url')}`, env1, 'draw'), null);
+raw[0] ^= 1;
+check('changed byte', unseal(`${iv}.${raw.toString('base64url')}`, env1, 'draw'), null);
+check('garbage', [unseal('', env1, 'draw'), unseal('a.b.c', env1, 'draw'), unseal(null, env1, 'draw')], [null, null, null]);
 
 section('[0] start clean');
 let s = (await admin()).body;
@@ -128,5 +140,33 @@ s = (await admin({ action: 'lock' })).body;
 check('new codes', s.people.every((p) => !used.has(p.code)), true);
 check('old code is gone', (await look(codes[1])).body.error, 'bad-code');
 check('nobody has looked at the new draw', s.people.every((p) => !p.seen), true);
+
+section('[9] encrypted copy');
+const codes2 = s.people.map((p) => p.code), gives2 = {};
+const copy = (await admin({ action: 'backup' })).body.backup;
+check('copy is sealed', /^amigo1\.[\w-]+\.[\w-]+$/.test(copy), true);
+check('no names or codes in it', [...names, 'Majo', ...codes2].some((x) => copy.includes(x)), false);
+check('no restore over a closed draw', (await admin({ action: 'restore', backup: copy })).body.error, 'locked');
+for (const p of s.people) gives2[p.code] = (await look(p.code)).body.gives;
+s = (await admin({ action: 'restart' })).body;
+check('copy only once closed', (await admin({ action: 'backup' })).body.error, 'not-locked');
+for (const p of s.people) s = (await admin({ action: 'remove', id: p.id })).body;
+check('wiped', s.people.length, 0);
+check('made-up copy', (await admin({ action: 'restore', backup: 'amigo1.abc.def' })).body.error, 'bad-backup');
+const flip = copy.slice(0, 20) + (copy[20] === 'A' ? 'B' : 'A') + copy.slice(21);
+check('changed copy', (await admin({ action: 'restore', backup: flip })).body.error, 'bad-backup');
+check('no copy', (await admin({ action: 'restore' })).body.error, 'bad-backup');
+s = (await admin({ action: 'restore', backup: `Copia cifrada...\n\n${copy}\n` })).body;
+check('back, closed, same people', [s.locked, s.people.length, s.pairs.length], [true, 6, 3]);
+check('same codes', s.people.map((p) => p.code), codes2);
+check('nobody marked as looked', s.people.some((p) => p.seen), false);
+const again = {};
+for (const c of codes2) again[c] = (await look(c)).body.gives;
+check('same draw', again, gives2);
+check('codes of the draw in between still dead', (await look(codes[1])).body.error, 'bad-code');
+s = (await admin({ action: 'restart' })).body;
+await admin({ action: 'draw' });
+s = (await admin({ action: 'lock' })).body;
+check('later codes avoid the restored ones', s.people.some((p) => codes2.includes(p.code) || codes.includes(p.code)), false);
 
 finish();
