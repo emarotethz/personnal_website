@@ -43,7 +43,16 @@
   ::selection{background:var(--gold);color:#000}
   [hidden]{display:none !important}
 
-  #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+  #snow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  /* snow runs as CSS transform animations, which the browser moves without redrawing the page */
+  #snow i{position:absolute;top:-8px;left:var(--x);animation:fall var(--d) linear var(--l) infinite}
+  #snow b{display:block;width:var(--s);height:var(--s);border-radius:50%;background:var(--ink);opacity:var(--a);animation:d1 var(--w) ease-in-out var(--l) infinite alternate}
+  #snow i:nth-child(3n) b{animation-name:d2}
+  #snow i:nth-child(3n+1) b{animation-name:d3}
+  @keyframes fall{to{transform:translate3d(0,calc(100vh + 16px),0)}}
+  @keyframes d1{from{transform:translate3d(-9px,0,0)}to{transform:translate3d(9px,0,0)}}
+  @keyframes d2{from{transform:translate3d(-16px,0,0)}to{transform:translate3d(16px,0,0)}}
+  @keyframes d3{from{transform:translate3d(-24px,0,0)}to{transform:translate3d(24px,0,0)}}
   .wrap{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:0 16px 24px}
 
   /* ---- Quito ---- */
@@ -51,9 +60,8 @@
   .quito{display:block;width:100%;height:clamp(240px,25vw,460px);-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
   /* phones: the whole drawing at full height, slid so the TelefériQo, the Basílica and the Virgin stay in view */
   @media (max-width:760px){.quito{--h:clamp(200px,58vw,240px);height:var(--h);width:calc(var(--h) * 4);max-width:none;margin-left:calc(50% - var(--h) * 1.717);-webkit-mask-image:none;mask-image:none}}
-  .q-stars circle{fill:var(--ink);opacity:.5;animation:tw 4.2s ease-in-out infinite}
+  .q-stars circle{fill:var(--ink);opacity:.5}
   .q-spark path,.q-star{fill:var(--gold)}
-  .q-spark path{animation:tw 3.4s ease-in-out infinite}
   .q-far{fill:var(--bg);stroke:rgba(244,239,228,.45);stroke-width:1.2;stroke-linejoin:round}
   .q-snow{fill:var(--ink)}
   .q-hill{fill:var(--bg);stroke:var(--ink);stroke-width:1.4;stroke-linejoin:round}
@@ -75,7 +83,10 @@
   .q-dome{fill:var(--gold);stroke:var(--ink);stroke-width:1.4}
   .q-wire{fill:none;stroke:var(--mute);stroke-width:.8}
   .q-b0{fill:var(--red)} .q-b1{fill:var(--leaf)} .q-b2{fill:var(--gold)}
-  .q-garland circle,.q-bas circle[class^="q-b"],.q-tree circle{animation:tw 2.4s ease-in-out infinite}
+  .quito .tw{transition:opacity .7s ease}
+  .quito .tw.dim{opacity:.15}
+  /* nothing in the skyline animates while it is scrolled out of view */
+  .sky.off *{animation-play-state:paused !important}
   .q-hat{fill:var(--red);stroke:var(--ink);stroke-width:1.1;stroke-linejoin:round}
   .q-pom,.q-eye{fill:var(--ink)}
   @keyframes tw{50%{opacity:.3}}
@@ -186,7 +197,7 @@
   .cuy .fur{fill:none;stroke:#000;stroke-opacity:.22;stroke-width:1;stroke-linecap:round}
   .cuy .foot{fill:#e79a8f;stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round}
   .cuy .toes{fill:none;stroke:#b5655c;stroke-width:.9;stroke-linecap:round}
-  .cuy .ear{fill:#8a5a30;stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}
+  .cuy .ear-skin{fill:#8a5a30;stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}
   .cuy .ear-in,.cuy .nose{fill:#e79a8f}
   .cuy .nose{stroke:#1f1b18;stroke-width:.7}
   .cuy .c-eye{fill:#1f1b18}
@@ -302,7 +313,7 @@
 </style>
 </head>
 <body>
-<canvas id="snow" aria-hidden="true"></canvas>
+<div id="snow" aria-hidden="true"></div>
 <div class="sky">
 <svg class="quito" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Quito de noche: el Pichincha, la Basílica, el Panecillo y el Cotopaxi">
 <defs><radialGradient id="qglow"><stop offset="0" stop-color="#f2c14e" stop-opacity=".28"/><stop offset="1" stop-color="#f2c14e" stop-opacity="0"/></radialGradient></defs>
@@ -450,8 +461,8 @@
 <path class="foot" d="M16,3 C15,-2.5 27,-3.5 29.5,3Z"/>
 <path class="foot" d="M27,3 C26.5,-1.5 34,-2.4 36,3Z"/>
 <path class="toes" d="M20,3 v-1.8 M23.5,3 v-1.8 M30,3 v-1.4 M32.8,3 v-1.4"/>
-<path class="ear" d="M22,-53 C15,-55 11,-47 15,-42.5 C18,-39.5 25,-43 26.5,-48.5Z"/>
-<path class="ear-in" d="M21,-50.5 C17,-50.5 15.5,-46.5 17.6,-44.4 C19.6,-43 23,-45 23.6,-48.4Z"/>
+<g class="ear"><path class="ear-skin" d="M22,-53 C15,-55 11,-47 15,-42.5 C18,-39.5 25,-43 26.5,-48.5Z"/>
+<path class="ear-in" d="M21,-50.5 C17,-50.5 15.5,-46.5 17.6,-44.4 C19.6,-43 23,-45 23.6,-48.4Z"/></g>
 <g class="hat" transform="translate(33,-58) rotate(14)">
   <path class="h-red" d="M16,-2 C15,-16 11,-28 1,-33 C-7,-37 -17,-33 -23,-24 C-19,-27 -12,-27 -8,-21 C-11,-15 -15,-8 -16,-2 Z"/>
   <path class="h-shade" d="M-8,-21 C-11,-15 -15,-8 -16,-2 L-7,-2 C-7,-9 -5,-15 -2,-19 C-4,-21 -6,-21.5 -8,-21Z"/>
@@ -898,34 +909,16 @@
   if (key) { showOrg(); api(); } else showGuest();
 
   // ---------------- snow ----------------
-  const cv = $('snow'), cx = cv.getContext('2d');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let W = 0, H = 0, flakes = [];
-  function size() {
-    const d = Math.min(devicePixelRatio || 1, 2);
-    W = innerWidth; H = innerHeight;
-    cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0);
-    const want = Math.round(Math.min(90, W * H / 14000));
-    while (flakes.length < want) flakes.push(flake(true));
-    flakes.length = want;
-  }
-  function flake(any) {
-    return { x: Math.random() * W, y: any ? Math.random() * H : -6, r: 0.6 + Math.random() * 1.8, v: 0.25 + Math.random() * 0.6, p: Math.random() * 6.28, a: 0.25 + Math.random() * 0.45 };
-  }
-  let running = false;
-  function tick() {
-    running = false;
-    cx.clearRect(0, 0, W, H);
-    for (const f of flakes) {
-      f.y += f.v; f.p += 0.012; f.x += Math.sin(f.p) * 0.3;
-      if (f.y > H + 6) Object.assign(f, flake(false));
-      cx.globalAlpha = f.a; cx.beginPath(); cx.arc(f.x, f.y, f.r, 0, 6.283); cx.fillStyle = '#f4efe4'; cx.fill();
+  if (!still) {
+    const box = $('snow'), n = Math.round(Math.min(80, innerWidth * innerHeight / 14000));
+    for (let k = 0; k < n; k++) {
+      const f = document.createElement('i'), d = rnd(16, 52);
+      f.style.cssText = `--x:${rnd(0, 100).toFixed(2)}%;--d:${d.toFixed(1)}s;--l:${(-rnd(0, d)).toFixed(1)}s;--s:${rnd(1.2, 4.8).toFixed(1)}px;--a:${rnd(0.25, 0.7).toFixed(2)};--w:${rnd(3.5, 5).toFixed(1)}s`;
+      f.append(document.createElement('b'));
+      box.append(f);
     }
-    go();
   }
-  function go() { if (!running && !document.hidden) { running = true; requestAnimationFrame(tick); } }
-  size(); addEventListener('resize', size);
-  if (!still) { go(); document.addEventListener('visibilitychange', go); }
 
   // ---------------- el burrito sabanero ----------------
   const sky = document.querySelector('.quito'), burro = $('burro'), hopper = burro.querySelector('.hop'), notes = $('notes');
@@ -958,7 +951,9 @@
       at.append(n); notes.append(at);
     }, delay);
   }
+  let skyOn = true, looping = false;
   function step(t) {
+    if (!skyOn) { looping = false; last = 0; return; }
     const dt = Math.min(50, t - (last || t));
     last = t;
     const seen = bx > x0 + 40 && bx < x1 - 40;
@@ -997,9 +992,26 @@
   function cheer() { hop(); setTimeout(hop, 700); }
   hopper.addEventListener('animationend', (e) => { if (e.animationName === 'hop') hopper.classList.remove('up'); });
   burro.addEventListener('click', hop);
+  // A few random lights twinkle at a time.
+  const lights = [...document.querySelectorAll('.q-stars circle, .q-spark path, .q-garland circle, .q-bas circle[class^="q-b"], .q-tree circle')];
+  for (const l of lights) l.classList.add('tw');
+  function twinkle() {
+    if (!skyOn || document.hidden) return;
+    for (let i = 0; i < 3; i++) {
+      const l = lights[Math.floor(Math.random() * lights.length)];
+      l.classList.add('dim');
+      setTimeout(() => l.classList.remove('dim'), rnd(450, 1000));
+    }
+  }
+  const run = () => { if (!looping && skyOn) { looping = true; requestAnimationFrame(step); } };
+  new IntersectionObserver(([e]) => {
+    skyOn = e.isIntersecting;
+    sky.parentElement.classList.toggle('off', !skyOn);
+    if (!still) run();
+  }).observe(sky.parentElement);
   ride(0);
   if (still) { bx = (x0 + x1) / 2 + 130; dir = -1; place(); }
-  else { burro.classList.add('walk'); place(); requestAnimationFrame(step); }
+  else { burro.classList.add('walk'); place(); run(); setInterval(twinkle, 200); }
 })();
 </script>
 </body>
