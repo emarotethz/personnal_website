@@ -335,6 +335,8 @@
     history.replaceState(null, '', location.pathname + location.search);
   }
   let key = store.get();
+  // Opening the link in a tab that already shows this page only changes the hash.
+  addEventListener('hashchange', () => { if (/clave=/.test(location.hash)) location.reload(); });
 
   // ---------------- participants ----------------
   const code = $('code'), msg = $('msg');
