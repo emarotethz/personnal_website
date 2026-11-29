@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Amigo secreto</title>
+<meta name="robots" content="noindex,nofollow" />
+<meta name="description" content="Amigo secreto, Navidad 2026." />
+<meta property="og:title" content="Amigo secreto" />
+<meta property="og:description" content="Navidad 2026" />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="https://ethanmarot.com/amigo-secreto/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='13' width='24' height='16' rx='2' fill='%23e4321b'/%3E%3Crect x='2' y='9' width='28' height='6' rx='2' fill='%23e4321b'/%3E%3Cpath d='M14 9h4v20h-4z' fill='%23f2c14e'/%3E%3Cpath d='M16 9c-3-6-9-6-8-2 1 3 5 2 8 2zm0 0c3-6 9-6 8-2-1 3-5 2-8 2z' fill='none' stroke='%23f2c14e' stroke-width='2'/%3E%3C/svg%3E" />
+<meta name="theme-color" content="#08120e" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#08120e;
+    --ink:#f4efe4;
+    --mute:#8f8f84;
+    --hair:rgba(244,239,228,0.18);
+    --faint:rgba(244,239,228,0.08);
+    --red:#e4321b;
+    --gold:#f2c14e;
+    --green:#1f6a43;
+    --leaf:#4cb374;
+    --roof:#9c3b25;
+    --font:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif;
+    --ease:cubic-bezier(.2,.7,.2,1);
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.4;letter-spacing:-0.01em;-webkit-font-smoothing:antialiased}
+  body{overflow-x:hidden;min-height:100vh}
+  a{color:inherit}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter-spacing:inherit;-webkit-tap-highlight-color:transparent}
+  button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  ::selection{background:var(--gold);color:#000}
+  [hidden]{display:none !important}
+
+  #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+  .wrap{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:0 16px 24px}
+
+  /* ---- Quito ---- */
+  .sky{border-bottom:1px solid var(--ink)}
+  .quito{display:block;width:100%;height:auto;aspect-ratio:4/1;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+  @media (max-width:760px){.sky{margin:0 -16px}.quito{aspect-ratio:auto;height:190px;-webkit-mask-image:none;mask-image:none}}
+  .q-stars circle{fill:var(--ink);opacity:.5;animation:tw 4.2s ease-in-out infinite}
+  .q-spark path,.q-star{fill:var(--gold)}
+  .q-spark path{animation:tw 3.4s ease-in-out infinite}
+  .q-far{fill:var(--bg);stroke:rgba(244,239,228,.45);stroke-width:1.2;stroke-linejoin:round}
+  .q-snow{fill:var(--ink)}
+  .q-hill{fill:var(--bg);stroke:var(--ink);stroke-width:1.4;stroke-linejoin:round}
+  .q-lit rect{fill:var(--gold)}
+  .q-cable{fill:none;stroke:var(--mute);stroke-width:1}
+  .q-line{fill:var(--bg);stroke:var(--ink);stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round}
+  .q-cab{fill:var(--bg);stroke:var(--ink);stroke-width:1.3}
+  .q-gift{fill:var(--red);stroke:var(--ink);stroke-width:1.3}
+  .q-ribbon{fill:none;stroke:var(--gold);stroke-width:1.6}
+  .q-win{fill:var(--gold);stroke:var(--ink);stroke-width:1}
+  .q-dark{fill:var(--bg);stroke:var(--ink);stroke-width:1}
+  .q-glow{fill:url(#qglow)}
+  .q-crown circle{fill:var(--gold)}
+  .q-pine,.q-fir{fill:var(--green);stroke:var(--ink);stroke-width:1.2;stroke-linejoin:round}
+  .q-roof{fill:var(--roof);stroke:var(--ink);stroke-width:1.3;stroke-linejoin:round}
+  .q-rose{fill:var(--red)}
+  .q-dome{fill:var(--gold);stroke:var(--ink);stroke-width:1.4}
+  .q-wire{fill:none;stroke:var(--mute);stroke-width:.8}
+  .q-b0{fill:var(--red)} .q-b1{fill:var(--leaf)} .q-b2{fill:var(--gold)}
+  .q-garland circle,.q-bas circle[class^="q-b"],.q-tree circle{animation:tw 2.4s ease-in-out infinite}
+  .q-hat{fill:var(--red);stroke:var(--ink);stroke-width:1.1;stroke-linejoin:round}
+  .q-pom,.q-eye{fill:var(--ink)}
+  @keyframes tw{50%{opacity:.3}}
+
+  /* ---- header ---- */
+  header{display:flex;align-items:flex-end;gap:clamp(16px,3.2vw,40px) 32px;flex-wrap:wrap;padding:22px 0 clamp(20px,2.8vw,36px)}
+  h1{font-size:clamp(44px,14.2vw,148px);font-weight:500;letter-spacing:-0.05em;line-height:.84;margin-left:-0.04em}
+  .sub{padding-bottom:6px;font-size:clamp(20px,2.3vw,28px);letter-spacing:-0.025em;line-height:1.1;color:var(--red)}
+  .sub span{color:var(--mute)}
+
+  /* ---- buttons, fields ---- */
+  .btn{font-size:15px;border:1px solid var(--ink);padding:8px 16px;white-space:nowrap;transition:background .12s ease,color .12s ease,border-color .12s ease}
+  .btn.go{background:var(--ink);color:#000}
+  .btn.red{background:var(--red);border-color:var(--red);color:var(--ink)}
+  .btn.soft{border-color:var(--hair);color:var(--mute)}
+  .btn[disabled]{color:var(--mute);border-color:var(--hair);background:none;cursor:default}
+  .btn.sm{font-size:13px;padding:4px 10px}
+  .field{background:transparent;color:var(--ink);border:0;border-bottom:1px solid var(--hair);border-radius:0;padding:6px 0 7px;font:inherit;font-size:17px;outline:none;transition:border-color .15s ease}
+  .field:focus{border-bottom-color:var(--ink)}
+  .field::placeholder{color:var(--mute);opacity:.8}
+
+  section{border-top:1px solid var(--ink);padding:18px 0 34px}
+  .label{display:block;font-size:14px;color:var(--mute);margin-bottom:8px}
+  .msg{min-height:1.4em;margin-top:12px;font-size:15px;color:var(--mute)}
+  .msg.bad{color:var(--red)}
+
+  /* ---- code ---- */
+  .coderow{display:flex;align-items:flex-end;gap:14px 22px;flex-wrap:wrap}
+  #code{--ls:.32em;font:500 clamp(36px,11vw,76px)/1 var(--font);letter-spacing:var(--ls);font-variant-numeric:tabular-nums;width:calc(6 * (1ch + var(--ls)));
+    background:linear-gradient(to right,var(--ink) 1ch,transparent 0) 0 100% / calc(1ch + var(--ls)) 2px repeat-x;
+    color:var(--ink);border:0;outline:none;padding:0 0 10px;caret-color:var(--gold);border-radius:0}
+  #code::placeholder{color:var(--faint);opacity:1}
+  #code:focus{background-image:linear-gradient(to right,var(--gold) 1ch,transparent 0)}
+  .coderow .btn{font-size:17px;padding:11px 26px;margin-bottom:10px}
+
+  /* ---- reveal ---- */
+  .reveal{text-align:center;padding-top:26px}
+  .hi{font-size:clamp(20px,2.6vw,28px);letter-spacing:-0.025em}
+  .hi b{font-weight:500}
+  .giftwrap{position:relative;width:min(210px,54vw,30vh);margin:10px auto 0}
+  .gift{display:block;width:100%;height:auto;overflow:visible}
+  .gift .lid{transform-box:fill-box;transform-origin:0 100%;transition:transform .9s var(--ease) .35s}
+  .reveal.open .gift .lid{transform:translate(-8px,-24px) rotate(-14deg)}
+  .who{font-size:clamp(46px,min(12vw,15vh),140px);font-weight:500;letter-spacing:-0.05em;line-height:.9;color:var(--red);margin-top:14px;overflow-wrap:anywhere;
+    opacity:0;transform:translateY(28px) scale(.92);transition:opacity .6s ease 1s,transform .8s var(--ease) 1s}
+  .reveal.open .who{opacity:1;transform:none}
+  .shh{margin-top:16px;color:var(--mute);opacity:0;transition:opacity .6s ease 1.6s}
+  .reveal.open .shh{opacity:1}
+  .reveal .btn{margin-top:22px}
+
+  /* ---- organizer ---- */
+  h2{font-size:clamp(34px,5vw,58px);font-weight:400;letter-spacing:-0.05em;line-height:1;margin-bottom:14px;display:flex;align-items:baseline;gap:14px}
+  h2 .n{font-size:.45em;color:var(--mute);letter-spacing:-0.02em;font-variant-numeric:tabular-nums}
+  .addrow{display:flex;gap:10px 14px;align-items:flex-end;flex-wrap:wrap;margin-bottom:14px}
+  .addrow .field{flex:1 1 160px;min-width:0}
+  .list{list-style:none;border-top:1px solid var(--hair)}
+  .list li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;column-gap:12px;padding:7px 0;border-bottom:1px solid var(--faint);min-height:50px}
+  .list li.locked{grid-template-columns:minmax(0,1fr) auto auto auto;column-gap:16px}
+  .list li.empty{display:block;color:var(--mute);font-size:15px;padding-top:14px}
+  .list .nm{width:100%;min-width:0;font-size:19px;letter-spacing:-0.02em;border-bottom-color:transparent;padding:4px 0 5px;text-overflow:ellipsis}
+  .list .nm:focus{border-bottom-color:var(--ink)}
+  .list .x{font-size:24px;line-height:1;color:var(--mute);padding:8px 10px}
+  .list .cd{font-size:22px;font-weight:500;letter-spacing:.08em;font-variant-numeric:tabular-nums}
+  .list .st{font-size:13px;color:var(--mute);min-width:4.2em;text-align:right}
+  .list .st.ok{color:var(--leaf)}
+
+  /* who can't get whom, per person */
+  .exbtn{font-size:14px;color:var(--mute);border:1px solid var(--hair);padding:6px 11px;max-width:min(42vw,420px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:background .12s ease,color .12s ease,border-color .12s ease}
+  .exbtn::after{content:'';display:inline-block;width:.42em;height:.42em;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-.2em) rotate(45deg);margin-left:.55em;transition:transform .2s ease}
+  .exbtn.has{color:var(--ink);border-color:color-mix(in srgb,var(--red) 70%,transparent)}
+  li.open .exbtn{background:var(--ink);border-color:var(--ink);color:#000}
+  li.open .exbtn::after{transform:translateY(.05em) rotate(-135deg)}
+  .expanel{grid-column:1/-1;padding:8px 0 10px}
+  .expanel .lbl{font-size:14px;color:var(--mute);margin-bottom:10px}
+  .expanel .lbl b{color:var(--ink);font-weight:500}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{display:inline-flex;align-items:center;gap:.5em;font-size:15px;color:var(--mute);border:1px solid var(--hair);padding:8px 12px 8px 10px;transition:background .12s ease,color .12s ease,border-color .12s ease}
+  .chip::before{content:'';flex:none;width:15px;height:15px;border:1.5px solid currentColor;box-sizing:border-box}
+  .chip[aria-pressed="true"]{color:var(--ink);border-color:var(--red);background:color-mix(in srgb,var(--red) 18%,transparent)}
+  .chip[aria-pressed="true"]::before{border-color:var(--red);background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2l2.3 2.3 4.7-5' fill='none' stroke='%23f4efe4' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
+  .expanel .done{margin-top:12px}
+  .state{font-size:clamp(20px,2.4vw,26px);letter-spacing:-0.025em;line-height:1.2;margin-bottom:16px;max-width:30em}
+  .state.ok::before{content:'';display:inline-block;width:.5em;height:.5em;border-radius:50%;background:var(--leaf);margin-right:.4em;vertical-align:.12em}
+  .acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .confirm{margin-top:16px;border-left:2px solid var(--red);padding:4px 0 4px 14px}
+  .confirm p{margin-bottom:10px;font-size:16px}
+  .err{color:var(--red);min-height:1.4em;margin-top:10px;font-size:15px}
+  .bye{margin-top:22px}
+
+  @media (hover:hover){
+    .btn:hover,.btn.red:hover{color:#000;background:var(--gold);border-color:var(--gold)}
+    .btn.go:hover{background:var(--gold)}
+    .btn.soft:hover{color:#000}
+    .list .nm:hover{border-bottom-color:var(--hair)}
+    .list .x:hover,.exbtn:hover,li.open .exbtn:hover{color:#000;background:var(--gold);border-color:var(--gold)}
+    .chip:hover{border-color:var(--gold);color:var(--ink)}
+  }
+  @media (max-width:560px){
+    .list li{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"nm x" "ex ex";row-gap:2px;padding:6px 0 10px}
+    .list li .nm{grid-area:nm}
+    .list li .x{grid-area:x}
+    .list li .exbtn{grid-area:ex;justify-self:start;max-width:100%;font-size:13.5px;padding:5px 10px}
+    .list li .expanel{grid-area:auto}
+    .list li.locked{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"nm st" "cd cp";row-gap:4px}
+    .list li.locked .cd{grid-area:cd}
+    .list li.locked .cp{grid-area:cp}
+    .list li.locked .st{grid-area:st}
+    .chip{font-size:15.5px;padding:9px 13px 9px 11px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .quito *{animation:none !important}
+    .gift .lid,.who,.shh{transition:none}
+  }
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div class="wrap">
+
+  <div class="sky">
+<svg class="quito" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Quito de noche: el Pichincha, la Basílica, el Panecillo y el Cotopaxi">
+<defs><radialGradient id="qglow"><stop offset="0" stop-color="#f2c14e" stop-opacity=".28"/><stop offset="1" stop-color="#f2c14e" stop-opacity="0"/></radialGradient></defs>
+<g class="q-stars"><circle cx="0.1" cy="120.5" r="0.9" style="animation-delay:-0.8s"/><circle cx="875.2" cy="73.9" r="0.9" style="animation-delay:-3s"/><circle cx="906.1" cy="75.1" r="1.2" style="animation-delay:-2.5s"/><circle cx="980.1" cy="39" r="0.9" style="animation-delay:-2.8s"/><circle cx="837.7" cy="16.5" r="1.2" style="animation-delay:-1.9s"/><circle cx="1106.9" cy="106.9" r="0.7" style="animation-delay:-2.1s"/><circle cx="1107.8" cy="92.6" r="1.2" style="animation-delay:-2.3s"/><circle cx="1094.4" cy="119" r="0.9" style="animation-delay:-1.3s"/><circle cx="1004.6" cy="49.9" r="0.7" style="animation-delay:-1.2s"/><circle cx="514.2" cy="45.4" r="1.4" style="animation-delay:-2.2s"/><circle cx="875.1" cy="115.3" r="0.7" style="animation-delay:-1.1s"/><circle cx="672.8" cy="71.1" r="1" style="animation-delay:-0.8s"/><circle cx="1090.8" cy="16.6" r="0.9" style="animation-delay:-1.4s"/><circle cx="797.3" cy="120.9" r="1.1" style="animation-delay:-0.7s"/><circle cx="486.7" cy="44" r="0.9" style="animation-delay:-1.7s"/><circle cx="399.1" cy="73.8" r="1.2" style="animation-delay:-0.9s"/><circle cx="1087.8" cy="64.9" r="1.4" style="animation-delay:-2.5s"/><circle cx="761.2" cy="71.9" r="1.1" style="animation-delay:-2.8s"/><circle cx="1127.5" cy="57.6" r="1.2" style="animation-delay:-1s"/><circle cx="704.2" cy="52.1" r="0.9" style="animation-delay:-1.6s"/><circle cx="953.7" cy="115.3" r="0.7" style="animation-delay:-3.3s"/><circle cx="93.3" cy="58.8" r="0.7" style="animation-delay:-0.3s"/><circle cx="1195.4" cy="36.4" r="1.2" style="animation-delay:-0.6s"/><circle cx="548.5" cy="81.1" r="0.7" style="animation-delay:-3.7s"/><circle cx="1061.5" cy="116.9" r="1.4" style="animation-delay:-3.6s"/><circle cx="913.4" cy="43.1" r="0.6" style="animation-delay:-1s"/><circle cx="91.2" cy="10.2" r="1.2" style="animation-delay:-0.9s"/><circle cx="889.4" cy="68.7" r="1.2" style="animation-delay:-1s"/><circle cx="1058.5" cy="38.2" r="0.9" style="animation-delay:-3.6s"/><circle cx="142" cy="68.7" r="0.6" style="animation-delay:-3.7s"/><circle cx="764.3" cy="120.7" r="0.6" style="animation-delay:-3.6s"/><circle cx="225.8" cy="126.2" r="1.1" style="animation-delay:-2.7s"/><circle cx="319.5" cy="36.7" r="0.8" style="animation-delay:-2.3s"/><circle cx="62.8" cy="102.3" r="1.2" style="animation-delay:-2.9s"/><circle cx="597.8" cy="13.9" r="0.7" style="animation-delay:-3.7s"/><circle cx="156.9" cy="92.5" r="1.4" style="animation-delay:-0.1s"/><circle cx="1059.8" cy="113.4" r="1.5" style="animation-delay:-3.8s"/><circle cx="917.9" cy="60.4" r="0.8" style="animation-delay:-2.9s"/><circle cx="1058.7" cy="57.8" r="0.8" style="animation-delay:-1.6s"/><circle cx="1064.4" cy="77.1" r="0.9" style="animation-delay:-2.5s"/><circle cx="881.9" cy="50.2" r="1.3" style="animation-delay:-1.7s"/><circle cx="238.4" cy="47.4" r="1.5" style="animation-delay:-4s"/><circle cx="758.9" cy="114.7" r="1.4" style="animation-delay:-0.8s"/><circle cx="774.3" cy="26.2" r="1" style="animation-delay:-2.2s"/><circle cx="925.7" cy="123.5" r="1" style="animation-delay:-0.7s"/><circle cx="536" cy="29.9" r="1.2" style="animation-delay:-2.1s"/><circle cx="673.8" cy="70.8" r="1.3" style="animation-delay:-1.4s"/><circle cx="901.1" cy="13.1" r="0.9" style="animation-delay:-2.2s"/><circle cx="243.3" cy="96.8" r="0.9" style="animation-delay:-0.9s"/><circle cx="791.5" cy="61.5" r="0.7" style="animation-delay:-3.1s"/><circle cx="987.4" cy="119.9" r="1.4" style="animation-delay:-2.7s"/><circle cx="1150.7" cy="13" r="1.3" style="animation-delay:-2.4s"/><circle cx="868.8" cy="117.8" r="0.6" style="animation-delay:-0.5s"/><circle cx="96.3" cy="23" r="0.7" style="animation-delay:-0s"/><circle cx="726.1" cy="123.5" r="0.8" style="animation-delay:-0.5s"/><circle cx="242.7" cy="91" r="0.8" style="animation-delay:-1.8s"/><circle cx="1192.7" cy="60.7" r="1.2" style="animation-delay:-3.1s"/><circle cx="476.3" cy="60" r="0.7" style="animation-delay:-0.9s"/><circle cx="969.2" cy="126.9" r="0.7" style="animation-delay:-3.7s"/><circle cx="610.5" cy="24.7" r="0.8" style="animation-delay:-2.4s"/><circle cx="204.6" cy="19.4" r="0.8" style="animation-delay:-2.6s"/><circle cx="667.3" cy="67.7" r="1.5" style="animation-delay:-0.3s"/><circle cx="496.1" cy="47.7" r="0.6" style="animation-delay:-0s"/><circle cx="496.2" cy="21" r="0.8" style="animation-delay:-3.7s"/><circle cx="933" cy="101.7" r="1" style="animation-delay:-3.4s"/><circle cx="1154.9" cy="106.1" r="1.2" style="animation-delay:-2.3s"/><circle cx="417.6" cy="58.8" r="1" style="animation-delay:-2s"/><circle cx="680.9" cy="96.6" r="1.2" style="animation-delay:-2.5s"/><circle cx="874.8" cy="116.1" r="1.4" style="animation-delay:-4s"/><circle cx="525.7" cy="68.4" r="1.5" style="animation-delay:-3.9s"/></g>
+<g class="q-spark"><path d="M360,33Q360,40 367,40Q360,40 360,47Q360,40 353,40Q360,40 360,33Z" style="animation-delay:-0s"/><path d="M1100,65Q1100,70 1105,70Q1100,70 1100,75Q1100,70 1095,70Q1100,70 1100,65Z" style="animation-delay:-0.9s"/><path d="M80,88Q80,92 84,92Q80,92 80,96Q80,92 76,92Q80,92 80,88Z" style="animation-delay:-1.8s"/><path d="M660,25.5Q660,30 664.5,30Q660,30 660,34.5Q660,30 655.5,30Q660,30 660,25.5Z" style="animation-delay:-2.7s"/></g>
+<path class="q-far" d="M820,300 L992,164 C1001,156 1015,156 1024,164 L1196,300"/>
+<path class="q-snow" d="M958,190 L992,164 C1001,156 1015,156 1024,164 L1058,190 L1049,186 L1041,194 L1032,185 L1023,196 L1013,186 L1003,195 L994,186 L985,193 L975,185 L967,192Z"/>
+<path class="q-hill" d="M-10,300 L-10,214 C30,190 66,156 104,134 C134,120 154,98 176,92 C190,88 202,96 214,104 C230,114 244,106 260,100 C278,93 294,100 312,112 C356,142 400,178 452,212 C520,254 580,276 640,300Z"/>
+<path class="q-snow" d="M160,100 C166,95 171,92 176,92 C189,88 200,95 207,99 L200,101 L194,98 L188,103 L181,98 L174,104 L168,100Z"/>
+<path class="q-snow" d="M249,104 C253,102 256,101 260,100 C272,95 283,96 292,100 L285,103 L279,100 L272,105 L265,101 L258,106Z"/>
+<g class="q-lit"><rect x="161" y="211.8" width="2.6" height="1.9" opacity="0.8"/><rect x="429.8" y="262.5" width="1.7" height="2" opacity="0.4"/><rect x="412" y="279" width="2.4" height="1.7" opacity="0.6"/><rect x="392.4" y="288.7" width="1.8" height="1.9" opacity="0.6"/><rect x="177.8" y="244.7" width="1.7" height="2.1" opacity="0.8"/><rect x="152.1" y="283.5" width="1.6" height="1.5" opacity="0.9"/><rect x="0.6" y="270.9" width="1.4" height="1.9" opacity="0.9"/><rect x="77.8" y="292.1" width="2.4" height="1.4" opacity="0.4"/><rect x="282" y="274.7" width="2.2" height="2" opacity="0.4"/><rect x="149.1" y="291.6" width="2.2" height="1.8" opacity="0.8"/><rect x="316.1" y="255.9" width="1.5" height="1.2" opacity="0.7"/><rect x="101.2" y="225.1" width="1.7" height="1.8" opacity="0.7"/><rect x="365.8" y="288.8" width="1.5" height="1.9" opacity="0.6"/><rect x="356.4" y="281.2" width="1.5" height="2.1" opacity="0.7"/><rect x="370.3" y="286.5" width="2.5" height="1.9" opacity="0.9"/><rect x="386.2" y="276.8" width="1.6" height="1.3" opacity="0.9"/><rect x="429.7" y="241.9" width="1.8" height="2.1" opacity="0.9"/><rect x="430.5" y="255.4" width="1.4" height="1.7" opacity="0.7"/><rect x="63.7" y="258.6" width="1.7" height="1.3" opacity="0.4"/><rect x="42.1" y="266.3" width="2.5" height="1.9" opacity="0.7"/><rect x="315.2" y="255.4" width="2.8" height="2" opacity="0.9"/><rect x="320.2" y="277.2" width="1.6" height="1.3" opacity="0.8"/><rect x="291" y="245.4" width="1.9" height="1.7" opacity="0.4"/><rect x="29.9" y="257.6" width="1.9" height="1.4" opacity="0.7"/><rect x="56.4" y="203.4" width="2.6" height="2.1" opacity="0.4"/><rect x="345.7" y="239.6" width="2.7" height="2" opacity="0.4"/><rect x="447" y="282.8" width="2" height="1.2" opacity="0.5"/><rect x="339.9" y="224.5" width="2.6" height="2" opacity="0.5"/><rect x="206.7" y="200.7" width="2.6" height="2.1" opacity="0.8"/><rect x="224.3" y="277.6" width="2.5" height="2" opacity="0.9"/><rect x="311.1" y="265.4" width="1.9" height="2.1" opacity="0.4"/><rect x="380.4" y="284.3" width="2.1" height="2" opacity="0.8"/><rect x="19.2" y="252.5" width="1.4" height="1.8" opacity="0.8"/><rect x="282.2" y="282.6" width="2.5" height="1.4" opacity="0.7"/><rect x="206.9" y="242.3" width="2.5" height="1.7" opacity="0.6"/><rect x="224.9" y="262.4" width="2.5" height="1.5" opacity="0.5"/><rect x="276.3" y="289.6" width="2.2" height="1.5" opacity="0.7"/><rect x="258.1" y="247.6" width="1.6" height="1.4" opacity="0.4"/><rect x="150.1" y="283.3" width="2.3" height="1.6" opacity="0.6"/><rect x="179.2" y="174.6" width="1.5" height="1.7" opacity="0.6"/><rect x="41.1" y="262.5" width="2" height="1.3" opacity="0.9"/><rect x="123.4" y="193.2" width="1.7" height="1.6" opacity="0.5"/><rect x="273.4" y="269.6" width="2.5" height="1.7" opacity="0.9"/><rect x="308" y="254.2" width="2.4" height="2.1" opacity="0.7"/><rect x="435.3" y="295.8" width="1.5" height="1.3" opacity="0.5"/><rect x="385.3" y="279.8" width="2.2" height="1.4" opacity="0.7"/><rect x="349.4" y="279.8" width="2.4" height="1.8" opacity="0.9"/><rect x="138" y="267.4" width="2.1" height="1.8" opacity="0.8"/><rect x="306.8" y="263.5" width="2.8" height="2" opacity="0.8"/><rect x="255.2" y="252.6" width="2.2" height="1.6" opacity="0.4"/><rect x="388.3" y="294.6" width="1.8" height="1.9" opacity="0.9"/><rect x="256.9" y="194.8" width="1.7" height="1.6" opacity="0.6"/><rect x="21.3" y="286.7" width="2.6" height="1.3" opacity="0.5"/><rect x="276.6" y="213.3" width="1.8" height="1.3" opacity="0.6"/><rect x="194.5" y="238.3" width="2.2" height="1.6" opacity="0.7"/><rect x="404" y="268.7" width="2.6" height="2.2" opacity="0.7"/><rect x="182" y="160.3" width="1.8" height="1.2" opacity="0.9"/><rect x="50.2" y="274.9" width="1.7" height="1.5" opacity="0.4"/><rect x="342.1" y="261.7" width="2.5" height="1.2" opacity="0.8"/><rect x="410.1" y="293.9" width="1.5" height="1.4" opacity="0.4"/><rect x="442.4" y="267.9" width="2.1" height="2" opacity="0.8"/><rect x="355.8" y="203.5" width="2.3" height="1.9" opacity="0.4"/><rect x="129.4" y="273.5" width="2.3" height="1.8" opacity="0.4"/><rect x="418.7" y="280.6" width="2.4" height="1.4" opacity="0.9"/><rect x="71.8" y="274" width="2" height="1.7" opacity="0.9"/><rect x="201.5" y="258" width="1.5" height="1.4" opacity="0.5"/><rect x="377" y="295.7" width="2.2" height="1.3" opacity="0.6"/><rect x="228.5" y="240.5" width="2.5" height="1.6" opacity="0.5"/><rect x="30.1" y="268" width="1.6" height="2" opacity="0.4"/><rect x="410.7" y="290.9" width="2.3" height="1.9" opacity="0.9"/><rect x="123.8" y="243.8" width="1.4" height="1.3" opacity="0.4"/><rect x="26.3" y="247.1" width="1.7" height="1.6" opacity="0.7"/><rect x="110" y="269.6" width="2.5" height="1.9" opacity="0.9"/><rect x="81.1" y="259.3" width="2" height="1.8" opacity="0.6"/><rect x="247.9" y="280.9" width="2" height="1.6" opacity="0.9"/><rect x="332.7" y="222.3" width="2.7" height="2.1" opacity="0.8"/><rect x="255.5" y="284.8" width="1.7" height="1.7" opacity="0.6"/><rect x="346.7" y="270.9" width="2.3" height="1.2" opacity="0.5"/><rect x="342" y="189.6" width="2.2" height="2.1" opacity="0.4"/><rect x="428.6" y="277.7" width="2.6" height="2.1" opacity="0.9"/><rect x="24.9" y="266.8" width="2.4" height="1.3" opacity="0.6"/><rect x="35.8" y="258.8" width="1.8" height="1.6" opacity="0.4"/><rect x="178.7" y="272.9" width="2.5" height="1.3" opacity="0.6"/><rect x="257.3" y="183.7" width="1.6" height="1.6" opacity="0.4"/><rect x="124.5" y="208.3" width="2.8" height="2.1" opacity="0.7"/><rect x="71.2" y="274.7" width="1.8" height="1.6" opacity="0.5"/><rect x="175.6" y="135.3" width="1.7" height="1.8" opacity="0.7"/><rect x="14.1" y="258.2" width="1.6" height="1.9" opacity="0.8"/><rect x="305.9" y="290.1" width="1.5" height="1.4" opacity="0.4"/><rect x="165" y="190.2" width="1.4" height="1.4" opacity="0.7"/><rect x="436.9" y="274.6" width="2.3" height="1.3" opacity="0.9"/><rect x="303.7" y="290" width="2.4" height="1.3" opacity="0.6"/><rect x="200.9" y="180.7" width="2" height="2" opacity="0.7"/><rect x="305.3" y="281.7" width="2.2" height="1.2" opacity="0.6"/><rect x="432.1" y="286.2" width="2.6" height="1.6" opacity="0.8"/><rect x="162.4" y="152.5" width="2.2" height="1.2" opacity="0.7"/><rect x="220.7" y="186.1" width="2.1" height="1.4" opacity="0.7"/><rect x="45.4" y="281.6" width="2.2" height="2" opacity="0.9"/><rect x="301" y="279.6" width="1.9" height="2.1" opacity="0.6"/><rect x="168.2" y="159.7" width="1.5" height="1.2" opacity="0.7"/><rect x="304.3" y="152.5" width="1.5" height="1.9" opacity="0.9"/><rect x="398.9" y="293.2" width="2.4" height="1.8" opacity="0.7"/><rect x="30.3" y="267.8" width="2.1" height="1.7" opacity="0.7"/><rect x="288.7" y="266.9" width="1.9" height="2.1" opacity="0.4"/><rect x="18.3" y="295.3" width="1.7" height="1.2" opacity="0.5"/><rect x="17.6" y="281.9" width="2.3" height="1.6" opacity="0.9"/><rect x="16.6" y="291.4" width="2" height="1.5" opacity="0.5"/><rect x="287" y="206.9" width="2.3" height="1.3" opacity="0.7"/><rect x="416.9" y="291.2" width="1.7" height="1.8" opacity="0.4"/><rect x="402.4" y="251.1" width="2.3" height="1.6" opacity="0.7"/><rect x="187.7" y="277" width="2.7" height="2.1" opacity="0.4"/><rect x="120.8" y="251.1" width="1.6" height="1.8" opacity="0.5"/><rect x="177.7" y="278" width="1.9" height="1.3" opacity="0.5"/><rect x="107.2" y="288.4" width="2.4" height="1.9" opacity="0.9"/><rect x="31" y="290.2" width="1.6" height="1.7" opacity="0.6"/><rect x="348.3" y="292.2" width="1.5" height="1.3" opacity="0.9"/><rect x="379.3" y="225.9" width="2.1" height="1.6" opacity="0.8"/><rect x="292.1" y="173.1" width="1.5" height="1.6" opacity="0.9"/><rect x="298" y="287.5" width="2.6" height="1.9" opacity="0.5"/><rect x="307.5" y="268.8" width="2.1" height="1.8" opacity="0.8"/><rect x="265.5" y="282.8" width="2.4" height="1.4" opacity="0.6"/><rect x="63.3" y="241.9" width="1.9" height="2.1" opacity="0.8"/><rect x="333.4" y="263.7" width="2.5" height="1.2" opacity="0.8"/><rect x="180.6" y="141.9" width="1.7" height="1.7" opacity="0.9"/><rect x="268.1" y="162.6" width="2" height="1.4" opacity="0.9"/><rect x="44.3" y="274.3" width="1.8" height="2.1" opacity="0.4"/><rect x="104" y="244.4" width="2.8" height="1.5" opacity="0.4"/><rect x="369.1" y="245.7" width="2.7" height="1.8" opacity="0.8"/><rect x="302.8" y="284.6" width="2.4" height="1.2" opacity="0.7"/><rect x="22.1" y="264.4" width="2.4" height="1.7" opacity="0.4"/><rect x="431.8" y="288.3" width="2.1" height="1.8" opacity="0.7"/><rect x="308.3" y="222.4" width="2.4" height="2.1" opacity="0.8"/><rect x="333.2" y="269.9" width="2.6" height="1.3" opacity="0.7"/><rect x="183.8" y="188.1" width="2.4" height="1.5" opacity="0.7"/><rect x="205.9" y="256.2" width="1.5" height="1.7" opacity="0.4"/><rect x="20.1" y="274.5" width="2.4" height="2" opacity="0.5"/><rect x="25" y="240.4" width="2.7" height="2" opacity="0.7"/><rect x="424.6" y="290.7" width="1.7" height="1.9" opacity="0.7"/><rect x="446" y="290.9" width="1.6" height="2.2" opacity="0.6"/><rect x="222.7" y="194.7" width="2.1" height="1.9" opacity="0.9"/><rect x="168.5" y="274" width="2.1" height="2.2" opacity="0.7"/><rect x="205.6" y="217.4" width="1.8" height="1.2" opacity="0.6"/><rect x="159.7" y="273.8" width="2.2" height="2.1" opacity="0.4"/><rect x="106.1" y="227.5" width="2.2" height="1.6" opacity="0.8"/><rect x="227.4" y="178.8" width="2" height="1.7" opacity="0.8"/><rect x="49.4" y="241.6" width="2.7" height="1.6" opacity="0.7"/><rect x="240.9" y="246.2" width="1.4" height="1.6" opacity="0.9"/><rect x="203.9" y="239.5" width="1.5" height="1.7" opacity="0.6"/><rect x="436.9" y="270.5" width="1.7" height="1.3" opacity="0.6"/><rect x="343.7" y="294.5" width="1.7" height="1.5" opacity="0.9"/></g>
+<path class="q-cable" d="M352,250 L208,116"/>
+<path class="q-line" d="M344,256 h18 v-10 h-18z M200,120 h16 v-9 h-16z"/>
+<g transform="translate(305.9,207.1)"><path class="q-line" d="M0,0 v7"/><rect class="q-cab" x="-6" y="7" width="12" height="10" rx="2.5"/><rect class="q-win" x="-3.5" y="9.5" width="7" height="3.5" rx="1"/></g><g transform="translate(254.1,158.9)"><path class="q-line" d="M0,0 v7"/><rect class="q-gift" x="-6" y="7" width="12" height="10" rx="2.5"/><path class="q-ribbon" d="M0,7 v10 M-6,12 h12"/></g>
+<path class="q-hill" d="M590,300 C624,262 676,228 742,224 C808,228 860,262 896,300Z"/>
+<circle class="q-glow" cx="742" cy="180" r="44"/>
+<g class="q-virgin" transform="translate(742,224)">
+<path class="q-line" d="M-15,0 V-9 H-9 V-17 H9 V-9 H15 V0"/>
+<circle class="q-line" cx="0" cy="-21.5" r="4.5"/>
+<path class="q-line" d="M-2,-48 C-8,-55 -14,-64 -17,-77 C-14,-63 -10,-52 -4.5,-40 Z M2,-48 C8,-55 14,-64 17,-77 C14,-63 10,-52 4.5,-40 Z"/>
+<path class="q-line" d="M-6,-26 C-5,-34 -3.5,-42 -2.5,-51 L2.5,-51 C3.5,-42 5,-34 6,-26 Z"/>
+<circle class="q-line" cx="0" cy="-55" r="3.2"/>
+<g class="q-crown"><circle cx="-6.6" cy="-57.4" r="1.1"/><circle cx="-4" cy="-60.7" r="1.1"/><circle cx="0" cy="-62" r="1.1"/><circle cx="4" cy="-60.7" r="1.1"/><circle cx="6.6" cy="-57.4" r="1.1"/></g>
+</g>
+<path class="q-pine" d="M690,227.4 L694.5,235.5 L692.25,235.5 L695.85,240 L684.15,240 L687.75,235.5 L685.5,235.5Z"/><path class="q-pine" d="M704,225.5 L707.75,232.25 L705.875,232.25 L708.875,236 L699.125,236 L702.125,232.25 L700.25,232.25Z"/><path class="q-pine" d="M788,226.1 L792.25,233.75 L790.125,233.75 L793.525,238 L782.475,238 L785.875,233.75 L783.75,233.75Z"/><path class="q-pine" d="M812,233 L817,242 L814.5,242 L818.5,247 L805.5,247 L809.5,242 L807,242Z"/>
+<g class="q-city"><path class="q-roof" d="M296,260 L307,249 L331,249 L342,260Z"/><rect class="q-line" x="300" y="260" width="38" height="40"/><path class="q-line" d="M315,300 V291 Q319,285 323,291 V300"/><rect class="q-win" x="325" y="285" width="7" height="8"/><path class="q-roof" d="M338,242 L349,231 L385,231 L396,242Z"/><rect class="q-line" x="342" y="242" width="50" height="58"/><rect class="q-win" x="349.3" y="252" width="7" height="10"/><rect class="q-win" x="363.5" y="252" width="7" height="10"/><rect class="q-dark" x="377.8" y="252" width="7" height="10"/><path class="q-line" d="M345,266 H389 M345,266 v-5 M350,266 v-5 M355,266 v-5 M360,266 v-5 M365,266 v-5 M370,266 v-5 M375,266 v-5 M380,266 v-5 M385,266 v-5 M345,261 H389"/><path class="q-line" d="M363,300 V291 Q367,285 371,291 V300"/><rect class="q-win" x="379" y="285" width="7" height="8"/><path class="q-roof" d="M392,254 L403,243 L433,243 L444,254Z"/><rect class="q-line" x="396" y="254" width="44" height="46"/><rect class="q-dark" x="406" y="264" width="7" height="10"/><rect class="q-dark" x="423" y="264" width="7" height="10"/><path class="q-line" d="M399,278 H437 M399,278 v-5 M404,278 v-5 M409,278 v-5 M414,278 v-5 M419,278 v-5 M424,278 v-5 M429,278 v-5 M434,278 v-5 M399,273 H437"/><path class="q-line" d="M422.8,300 V291 Q426.8,285 430.8,291 V300"/><rect class="q-win" x="402" y="285" width="7" height="8"/><path class="q-roof" d="M636,268 L647,257 L669,257 L680,268Z"/><rect class="q-line" x="640" y="268" width="36" height="32"/><path class="q-line" d="M648.6,300 V291 Q652.6,285 656.6,291 V300"/><rect class="q-dark" x="663" y="285" width="7" height="8"/><path class="q-roof" d="M676,254 L687,243 L719,243 L730,254Z"/><rect class="q-line" x="680" y="254" width="46" height="46"/><rect class="q-dark" x="690.7" y="264" width="7" height="10"/><rect class="q-dark" x="708.3" y="264" width="7" height="10"/><path class="q-line" d="M683,278 H723 M683,278 v-5 M688,278 v-5 M693,278 v-5 M698,278 v-5 M703,278 v-5 M708,278 v-5 M713,278 v-5 M718,278 v-5 M723,278 v-5 M683,273 H723"/><path class="q-line" d="M699,300 V291 Q703,285 707,291 V300"/><rect class="q-win" x="713" y="285" width="7" height="8"/><path class="q-roof" d="M772,264 L783,253 L809,253 L820,264Z"/><rect class="q-line" x="776" y="264" width="40" height="36"/><path class="q-line" d="M792,300 V291 Q796,285 800,291 V300"/><rect class="q-win" x="803" y="285" width="7" height="8"/><path class="q-roof" d="M816,248 L827,237 L863,237 L874,248Z"/><rect class="q-line" x="820" y="248" width="50" height="52"/><rect class="q-dark" x="827.3" y="258" width="7" height="10"/><rect class="q-win" x="841.5" y="258" width="7" height="10"/><rect class="q-win" x="855.8" y="258" width="7" height="10"/><path class="q-line" d="M823,272 H867 M823,272 v-5 M828,272 v-5 M833,272 v-5 M838,272 v-5 M843,272 v-5 M848,272 v-5 M853,272 v-5 M858,272 v-5 M863,272 v-5 M823,267 H867"/><path class="q-line" d="M831,300 V291 Q835,285 839,291 V300"/><rect class="q-win" x="857" y="285" width="7" height="8"/><path class="q-roof" d="M940,258 L951,247 L981,247 L992,258Z"/><rect class="q-line" x="944" y="258" width="44" height="42"/><path class="q-line" d="M962,300 V291 Q966,285 970,291 V300"/><rect class="q-win" x="975" y="285" width="7" height="8"/><path class="q-roof" d="M988,242 L999,231 L1039,231 L1050,242Z"/><rect class="q-line" x="992" y="242" width="54" height="58"/><rect class="q-win" x="1000.3" y="252" width="7" height="10"/><rect class="q-dark" x="1015.5" y="252" width="7" height="10"/><rect class="q-dark" x="1030.8" y="252" width="7" height="10"/><path class="q-line" d="M995,266 H1043 M995,266 v-5 M1000,266 v-5 M1005,266 v-5 M1010,266 v-5 M1015,266 v-5 M1020,266 v-5 M1025,266 v-5 M1030,266 v-5 M1035,266 v-5 M1040,266 v-5 M995,261 H1043"/><path class="q-line" d="M1006.9,300 V291 Q1010.9,285 1014.9,291 V300"/><rect class="q-dark" x="1033" y="285" width="7" height="8"/><path class="q-roof" d="M1046,264 L1057,253 L1081,253 L1092,264Z"/><rect class="q-line" x="1050" y="264" width="38" height="36"/><path class="q-line" d="M1065,300 V291 Q1069,285 1073,291 V300"/><rect class="q-win" x="1075" y="285" width="7" height="8"/><path class="q-roof" d="M1154,252 L1165,241 L1201,241 L1212,252Z"/><rect class="q-line" x="1158" y="252" width="50" height="48"/><rect class="q-dark" x="1165.3" y="262" width="7" height="10"/><rect class="q-dark" x="1179.5" y="262" width="7" height="10"/><rect class="q-win" x="1193.8" y="262" width="7" height="10"/><path class="q-line" d="M1161,276 H1205 M1161,276 v-5 M1166,276 v-5 M1171,276 v-5 M1176,276 v-5 M1181,276 v-5 M1186,276 v-5 M1191,276 v-5 M1196,276 v-5 M1201,276 v-5 M1161,271 H1205"/><path class="q-line" d="M1179,300 V291 Q1183,285 1187,291 V300"/><rect class="q-dark" x="1195" y="285" width="7" height="8"/></g>
+<g class="q-bas"><path class="q-line" d="M566,214 H616 V300 H566Z"/><path class="q-line" d="M570,214 l2,-9 l2,9"/><path class="q-line" d="M583,214 l2,-9 l2,9"/><path class="q-line" d="M596,214 l2,-9 l2,9"/><path class="q-line" d="M609,214 l2,-9 l2,9"/><path class="q-win" d="M574,252 V236 Q574,232 577,230 Q580,232 580,236 V252Z"/><path class="q-win" d="M587,252 V236 Q587,232 590,230 Q593,232 593,236 V252Z"/><path class="q-win" d="M600,252 V236 Q600,232 603,230 Q606,232 606,236 V252Z"/><path class="q-line" d="M488,300 V206 L513,182 L538,206 V300"/><circle class="q-line" cx="513" cy="222" r="10"/><circle class="q-rose" cx="513" cy="222" r="3.4"/><path class="q-line" d="M516.4,222 L523,222 M515.4,224.4 L520.1,229.1 M513,225.4 L513,232 M510.6,224.4 L505.9,229.1 M509.6,222 L503,222 M510.6,219.6 L505.9,214.9 M513,218.6 L513,212 M515.4,219.6 L520.1,214.9"/><path class="q-line" d="M503,300 V266 Q503,252 513,246 Q523,252 523,266 V300"/><path class="q-line" d="M458,150 L474,96 L490,150Z"/><path class="q-line" d="M457,150 L460,136 L463,150Z M485,150 L488,136 L491,150Z"/><rect class="q-line" x="460" y="150" width="28" height="150"/><circle class="q-line" cx="474" cy="168" r="6"/><path class="q-line" d="M474,168 v-4 M474,168 h3"/><path class="q-win" d="M466,224 V202 Q466,197 469,194 Q472,197 472,202 V224Z"/><path class="q-win" d="M476,224 V202 Q476,197 479,194 Q482,197 482,202 V224Z"/><path class="q-line" d="M460,186 H488 M460,236 H488"/><circle class="q-b2" cx="460.3" cy="142.3" r="1.6" style="animation-delay:-0.3s"/><circle class="q-b2" cx="487.7" cy="142.3" r="1.6" style="animation-delay:-0.5s"/><circle class="q-b2" cx="462.6" cy="134.6" r="1.6" style="animation-delay:-0.6s"/><circle class="q-b2" cx="485.4" cy="134.6" r="1.6" style="animation-delay:-0.8s"/><circle class="q-b2" cx="464.9" cy="126.9" r="1.6" style="animation-delay:-0.9s"/><circle class="q-b2" cx="483.1" cy="126.9" r="1.6" style="animation-delay:-1s"/><circle class="q-b2" cx="467.1" cy="119.1" r="1.6" style="animation-delay:-1.2s"/><circle class="q-b2" cx="480.9" cy="119.1" r="1.6" style="animation-delay:-1.3s"/><circle class="q-b2" cx="469.4" cy="111.4" r="1.6" style="animation-delay:-1.5s"/><circle class="q-b2" cx="478.6" cy="111.4" r="1.6" style="animation-delay:-1.7s"/><circle class="q-b2" cx="471.7" cy="103.7" r="1.6" style="animation-delay:-1.8s"/><circle class="q-b2" cx="476.3" cy="103.7" r="1.6" style="animation-delay:-1.9s"/><path class="q-star" d="M474,84Q474,89 479,89Q474,89 474,94Q474,89 469,89Q474,89 474,84Z"/><path class="q-line" d="M536,150 L552,96 L568,150Z"/><path class="q-line" d="M535,150 L538,136 L541,150Z M563,150 L566,136 L569,150Z"/><rect class="q-line" x="538" y="150" width="28" height="150"/><circle class="q-line" cx="552" cy="168" r="6"/><path class="q-line" d="M552,168 v-4 M552,168 h3"/><path class="q-win" d="M544,224 V202 Q544,197 547,194 Q550,197 550,202 V224Z"/><path class="q-win" d="M554,224 V202 Q554,197 557,194 Q560,197 560,202 V224Z"/><path class="q-line" d="M538,186 H566 M538,236 H566"/><circle class="q-b2" cx="538.3" cy="142.3" r="1.6" style="animation-delay:-0.3s"/><circle class="q-b2" cx="565.7" cy="142.3" r="1.6" style="animation-delay:-0.5s"/><circle class="q-b2" cx="540.6" cy="134.6" r="1.6" style="animation-delay:-0.6s"/><circle class="q-b2" cx="563.4" cy="134.6" r="1.6" style="animation-delay:-0.8s"/><circle class="q-b2" cx="542.9" cy="126.9" r="1.6" style="animation-delay:-0.9s"/><circle class="q-b2" cx="561.1" cy="126.9" r="1.6" style="animation-delay:-1s"/><circle class="q-b2" cx="545.1" cy="119.1" r="1.6" style="animation-delay:-1.2s"/><circle class="q-b2" cx="558.9" cy="119.1" r="1.6" style="animation-delay:-1.3s"/><circle class="q-b2" cx="547.4" cy="111.4" r="1.6" style="animation-delay:-1.5s"/><circle class="q-b2" cx="556.6" cy="111.4" r="1.6" style="animation-delay:-1.7s"/><circle class="q-b2" cx="549.7" cy="103.7" r="1.6" style="animation-delay:-1.8s"/><circle class="q-b2" cx="554.3" cy="103.7" r="1.6" style="animation-delay:-1.9s"/><path class="q-star" d="M552,84Q552,89 557,89Q552,89 552,94Q552,89 547,89Q552,89 552,84Z"/></g>
+<g><rect class="q-line" x="878" y="236" width="60" height="64"/><path class="q-dome" d="M886,236 A22,22 0 0 1 930,236Z"/><rect class="q-line" x="904" y="206" width="8" height="9"/><path class="q-line" d="M902,206 Q908,198 914,206 M908,200 v-8 M904.5,195.5 h7"/><path class="q-line" d="M901,300 V270 Q901,260 908,256 Q915,260 915,270 V300"/><rect class="q-win" x="884" y="248" width="7" height="11"/><rect class="q-win" x="925" y="248" width="7" height="11"/></g>
+<g class="q-garland"><path class="q-wire" d="M301,261 Q319,270 337,261"/><circle class="q-b2" cx="307" cy="265.1" r="1.9" style="animation-delay:-2.2s"/><circle class="q-b0" cx="313" cy="266.6" r="1.9" style="animation-delay:-2s"/><circle class="q-b1" cx="319" cy="267.1" r="1.9" style="animation-delay:-2.1s"/><circle class="q-b2" cx="325" cy="266.6" r="1.9" style="animation-delay:-1s"/><circle class="q-b0" cx="331" cy="265.1" r="1.9" style="animation-delay:-0.6s"/><path class="q-wire" d="M343,243 Q367,252 391,243"/><circle class="q-b2" cx="349.9" cy="246.8" r="1.9" style="animation-delay:-0.9s"/><circle class="q-b0" cx="356.7" cy="248.3" r="1.9" style="animation-delay:-1.9s"/><circle class="q-b1" cx="363.6" cy="249" r="1.9" style="animation-delay:-1.4s"/><circle class="q-b2" cx="370.4" cy="249" r="1.9" style="animation-delay:-2.4s"/><circle class="q-b0" cx="377.3" cy="248.3" r="1.9" style="animation-delay:-0.2s"/><circle class="q-b1" cx="384.1" cy="246.8" r="1.9" style="animation-delay:-2s"/><path class="q-wire" d="M397,255 Q418,264 439,255"/><circle class="q-b2" cx="404" cy="259.1" r="1.9" style="animation-delay:-1s"/><circle class="q-b0" cx="411" cy="260.6" r="1.9" style="animation-delay:-1.9s"/><circle class="q-b1" cx="418" cy="261.1" r="1.9" style="animation-delay:-2.4s"/><circle class="q-b2" cx="425" cy="260.6" r="1.9" style="animation-delay:-1.5s"/><circle class="q-b0" cx="432" cy="259.1" r="1.9" style="animation-delay:-1.4s"/><path class="q-wire" d="M641,269 Q658,278 675,269"/><circle class="q-b0" cx="647.8" cy="273.5" r="1.9" style="animation-delay:-0.5s"/><circle class="q-b1" cx="654.6" cy="274.9" r="1.9" style="animation-delay:-1.4s"/><circle class="q-b2" cx="661.4" cy="274.9" r="1.9" style="animation-delay:-0.9s"/><circle class="q-b0" cx="668.2" cy="273.5" r="1.9" style="animation-delay:-2.2s"/><path class="q-wire" d="M681,255 Q703,264 725,255"/><circle class="q-b1" cx="687.3" cy="258.8" r="1.9" style="animation-delay:-1.8s"/><circle class="q-b2" cx="693.6" cy="260.3" r="1.9" style="animation-delay:-2s"/><circle class="q-b0" cx="699.9" cy="261" r="1.9" style="animation-delay:-0.2s"/><circle class="q-b1" cx="706.1" cy="261" r="1.9" style="animation-delay:-1.7s"/><circle class="q-b2" cx="712.4" cy="260.3" r="1.9" style="animation-delay:-2s"/><circle class="q-b0" cx="718.7" cy="258.8" r="1.9" style="animation-delay:-1.6s"/><path class="q-wire" d="M777,265 Q796,274 815,265"/><circle class="q-b1" cx="783.3" cy="269.1" r="1.9" style="animation-delay:-0.3s"/><circle class="q-b2" cx="789.7" cy="270.6" r="1.9" style="animation-delay:-1.3s"/><circle class="q-b0" cx="796" cy="271.1" r="1.9" style="animation-delay:-1.4s"/><circle class="q-b1" cx="802.3" cy="270.6" r="1.9" style="animation-delay:-0s"/><circle class="q-b2" cx="808.7" cy="269.1" r="1.9" style="animation-delay:-0.3s"/><path class="q-wire" d="M821,249 Q845,258 869,249"/><circle class="q-b0" cx="827.9" cy="252.8" r="1.9" style="animation-delay:-1.5s"/><circle class="q-b1" cx="834.7" cy="254.3" r="1.9" style="animation-delay:-0s"/><circle class="q-b2" cx="841.6" cy="255" r="1.9" style="animation-delay:-1.3s"/><circle class="q-b0" cx="848.4" cy="255" r="1.9" style="animation-delay:-0.6s"/><circle class="q-b1" cx="855.3" cy="254.3" r="1.9" style="animation-delay:-0.8s"/><circle class="q-b2" cx="862.1" cy="252.8" r="1.9" style="animation-delay:-0.9s"/><path class="q-wire" d="M945,259 Q966,268 987,259"/><circle class="q-b1" cx="952" cy="263.1" r="1.9" style="animation-delay:-1.2s"/><circle class="q-b2" cx="959" cy="264.6" r="1.9" style="animation-delay:-2s"/><circle class="q-b0" cx="966" cy="265.1" r="1.9" style="animation-delay:-0.4s"/><circle class="q-b1" cx="973" cy="264.6" r="1.9" style="animation-delay:-2.2s"/><circle class="q-b2" cx="980" cy="263.1" r="1.9" style="animation-delay:-1.1s"/><path class="q-wire" d="M993,243 Q1019,252 1045,243"/><circle class="q-b1" cx="999.5" cy="246.6" r="1.9" style="animation-delay:-0.3s"/><circle class="q-b2" cx="1006" cy="248" r="1.9" style="animation-delay:-2.3s"/><circle class="q-b0" cx="1012.5" cy="248.8" r="1.9" style="animation-delay:-0.2s"/><circle class="q-b1" cx="1019" cy="249.1" r="1.9" style="animation-delay:-1.9s"/><circle class="q-b2" cx="1025.5" cy="248.8" r="1.9" style="animation-delay:-0.9s"/><circle class="q-b0" cx="1032" cy="248" r="1.9" style="animation-delay:-0.5s"/><circle class="q-b1" cx="1038.5" cy="246.6" r="1.9" style="animation-delay:-1.4s"/><path class="q-wire" d="M1051,265 Q1069,274 1087,265"/><circle class="q-b2" cx="1057" cy="269.1" r="1.9" style="animation-delay:-1.7s"/><circle class="q-b0" cx="1063" cy="270.6" r="1.9" style="animation-delay:-0.2s"/><circle class="q-b1" cx="1069" cy="271.1" r="1.9" style="animation-delay:-2.1s"/><circle class="q-b2" cx="1075" cy="270.6" r="1.9" style="animation-delay:-0.9s"/><circle class="q-b0" cx="1081" cy="269.1" r="1.9" style="animation-delay:-1.9s"/><path class="q-wire" d="M1159,253 Q1183,262 1207,253"/><circle class="q-b2" cx="1165.9" cy="256.8" r="1.9" style="animation-delay:-0.3s"/><circle class="q-b0" cx="1172.7" cy="258.3" r="1.9" style="animation-delay:-1.2s"/><circle class="q-b1" cx="1179.6" cy="259" r="1.9" style="animation-delay:-2.1s"/><circle class="q-b2" cx="1186.4" cy="259" r="1.9" style="animation-delay:-1.7s"/><circle class="q-b0" cx="1193.3" cy="258.3" r="1.9" style="animation-delay:-0.7s"/><circle class="q-b1" cx="1200.1" cy="256.8" r="1.9" style="animation-delay:-0.9s"/></g>
+<g class="q-tree" transform="translate(626,300)">
+<path class="q-fir" d="M0,-58 L11,-40 L6,-40 L16,-24 L9,-24 L20,-6 L-20,-6 L-9,-24 L-16,-24 L-6,-40 L-11,-40Z"/>
+<rect class="q-line" x="-3" y="-6" width="6" height="6"/>
+<circle class="q-b0" cx="-5" cy="-30" r="2"/><circle class="q-b2" cx="6" cy="-20" r="2"/><circle class="q-b0" cx="-9" cy="-13" r="2"/>
+<circle class="q-b2" cx="3" cy="-44" r="1.8"/><circle class="q-b0" cx="11" cy="-11" r="2"/>
+<path class="q-star" d="M0,-68Q0,-62 6,-62Q0,-62 0,-56Q0,-62 -6,-62Q0,-62 0,-68Z"/>
+</g>
+<g class="q-llama" transform="translate(1104,300)">
+<path class="q-line" d="M8,-12 V0 M14,-12 V0 M30,-12 V0 M36,-12 V0"/>
+<path class="q-line" d="M4,-21 C4,-28 9,-31 16,-31 H33 C38,-31 42,-27 42,-22 C42,-16 38,-12 32,-12 H10 C6,-12 4,-16 4,-21Z"/>
+<path class="q-line" d="M41,-26 c4,-1 5,-5 2,-7"/>
+<path class="q-line" d="M5,-24 C4,-36 4,-46 5,-52 H13 C13,-44 13,-36 14,-29"/>
+<path class="q-line" d="M5,-52 C2,-52 -3,-52 -6,-50 C-9,-48 -8,-44 -4,-44 H5 M13,-52 V-55"/>
+<circle class="q-eye" cx="1.5" cy="-49.5" r="1"/>
+<path class="q-line" d="M10,-56 l1.5,-6 l2,6"/>
+<path class="q-hat" d="M3,-55 L14,-55 C14,-62 18,-68 24,-66 C19,-64 15,-60 14,-55Z"/>
+<circle class="q-pom" cx="24.5" cy="-66" r="2.6"/>
+<rect class="q-pom" x="2" y="-56.5" width="13" height="3.2" rx="1.6"/>
+<path class="q-hat" d="M4.5,-40 H14 V-36 H4.5Z M10,-36 h4 l1,9 h-4Z"/>
+</g>
+</svg>
+  </div>
+
+  <header>
+    <h1>Amigo secreto</h1>
+    <p class="sub" id="sub">Navidad 2026</p>
+  </header>
+
+  <!-- participants -->
+  <section id="guest" hidden>
+    <form id="codeForm" autocomplete="off" novalidate>
+      <label class="label" for="code">Tu código</label>
+      <div class="coderow">
+        <input id="code" name="code" inputmode="numeric" autocomplete="one-time-code" placeholder="000000" spellcheck="false" />
+        <button class="btn go" type="submit">Ver</button>
+      </div>
+      <p class="msg" id="msg" role="status"></p>
+    </form>
+  </section>
+
+  <section class="reveal" id="reveal" hidden>
+    <p class="hi">Hola, <b id="rName"></b>. Tu amigo secreto es</p>
+    <div class="giftwrap">
+      <svg class="gift" viewBox="0 -44 200 194" aria-hidden="true">
+        <rect x="30" y="62" width="140" height="86" fill="#e4321b" stroke="#f4efe4" stroke-width="2"/>
+        <rect x="90" y="62" width="20" height="86" fill="#f2c14e"/>
+        <g class="lid">
+          <rect x="22" y="42" width="156" height="22" fill="#e4321b" stroke="#f4efe4" stroke-width="2"/>
+          <rect x="90" y="42" width="20" height="22" fill="#f2c14e"/>
+          <path d="M100,42 C86,18 58,16 64,32 C68,42 88,42 100,42 Z M100,42 C114,18 142,16 136,32 C132,42 112,42 100,42 Z" fill="none" stroke="#f2c14e" stroke-width="6" stroke-linejoin="round"/>
+        </g>
+      </svg>
+    </div>
+    <p class="who" id="rWho"></p>
+    <p class="shh">Shhh, no le cuentes a nadie.</p>
+    <button class="btn soft" id="hideBtn" type="button">Ocultar</button>
+  </section>
+
+  <!-- organizer -->
+  <div id="org" hidden>
+    <section id="sPeople">
+      <h2>Participantes <span class="n" id="count"></span></h2>
+      <form class="addrow" id="addForm" autocomplete="off">
+        <input class="field" id="addName" placeholder="Nombre" maxlength="400" aria-label="Nombre" />
+        <button class="btn" type="submit">Agregar</button>
+      </form>
+      <ul class="list" id="people"></ul>
+      <p class="err" id="peopleErr" role="status"></p>
+    </section>
+
+    <section id="sDraw">
+      <h2>Sorteo</h2>
+      <p class="state" id="drawState"></p>
+      <div class="acts" id="drawActs">
+        <button class="btn go" id="drawBtn" type="button">Sortear</button>
+        <button class="btn" id="lockBtn" type="button">Cerrar sorteo</button>
+      </div>
+      <div class="confirm" id="lockAsk" hidden>
+        <p>Después ya no se puede cambiar la lista ni sortear de nuevo.</p>
+        <div class="acts"><button class="btn red" id="lockYes" type="button">Cerrar sorteo</button><button class="btn soft" id="lockNo" type="button">Cancelar</button></div>
+      </div>
+      <p class="err" id="drawErr" role="status"></p>
+      <div id="sAgain" hidden>
+        <div class="acts"><button class="btn soft" id="againBtn" type="button">Empezar de nuevo</button></div>
+        <div class="confirm" id="againAsk" hidden>
+          <p>Se borra el sorteo y los códigos de ahora dejan de funcionar.</p>
+          <div class="acts"><button class="btn red" id="againYes" type="button">Empezar de nuevo</button><button class="btn soft" id="againNo" type="button">Cancelar</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <button class="btn soft sm" id="byeBtn" type="button">Salir de organizar</button>
+    </section>
+  </div>
+
+</div>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const KEY = 'amigo-key';
+  const store = {
+    get() { try { return localStorage.getItem(KEY); } catch { return null; } },
+    set(v) { try { v ? localStorage.setItem(KEY, v) : localStorage.removeItem(KEY); } catch {} },
+  };
+
+  // The organizer link carries its key as #clave=...; keep it on this device, out of the address bar.
+  const m = /(?:^#|&)clave=([A-Za-z0-9_-]{8,})/.exec(location.hash);
+  if (m) {
+    store.set(m[1]);
+    history.replaceState(null, '', location.pathname + location.search);
+  }
+  let key = store.get();
+
+  // ---------------- participants ----------------
+  const code = $('code'), msg = $('msg');
+  const MSG = {
+    'bad-code': 'Ese código no existe. Revísalo.',
+    'not-ready': 'El sorteo todavía no está listo.',
+    invalid: 'El código tiene 6 números.',
+    net: 'No hay conexión. Intenta otra vez.',
+  };
+  // Pasting the whole message works too: take the 6 digits out of it.
+  const pick = (t) => { const m = /(^|\D)(\d{6})(?!\d)/.exec(t); return m ? m[2] : t.replace(/\D/g, '').slice(0, 6); };
+  code.addEventListener('input', () => {
+    const d = pick(code.value);
+    if (d !== code.value) code.value = d;
+    msg.textContent = ''; msg.className = 'msg';
+  });
+  code.addEventListener('paste', (e) => {
+    const t = e.clipboardData?.getData('text');
+    if (t == null) return;
+    e.preventDefault();
+    code.value = pick(t);
+    msg.textContent = ''; msg.className = 'msg';
+    if (code.value.length === 6) $('codeForm').requestSubmit();
+  });
+  $('codeForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const c = code.value.replace(/\D/g, '');
+    if (c.length !== 6) return say(MSG.invalid);
+    say('…', true);
+    let r, body;
+    try {
+      r = await fetch('/api/amigo', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ code: c }) });
+      body = await r.json();
+    } catch { return say(MSG.net); }
+    if (r.ok) return reveal(body);
+    if (r.status === 429) return say(`Demasiados intentos. Espera ${body.minutes || 15} minutos.`);
+    say(MSG[body.error] || MSG.net);
+  });
+  function say(t, quiet) { msg.textContent = t; msg.className = quiet ? 'msg' : 'msg bad'; }
+
+  function reveal(b) {
+    $('rName').textContent = b.name;
+    $('rWho').textContent = b.gives;
+    $('guest').hidden = true;
+    const r = $('reveal');
+    r.hidden = false; r.classList.remove('open');
+    requestAnimationFrame(() => requestAnimationFrame(() => r.classList.add('open')));
+    r.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  $('hideBtn').addEventListener('click', () => {
+    $('reveal').hidden = true; $('reveal').classList.remove('open');
+    $('rWho').textContent = ''; $('rName').textContent = '';
+    code.value = ''; say('', true);
+    $('guest').hidden = false;
+  });
+
+  // ---------------- organizer ----------------
+  let st = null;
+  const ERR = {
+    duplicate: 'Ese nombre ya está.', full: 'Ya no caben más.', locked: 'El sorteo ya está cerrado.',
+    'too-few': 'Hacen falta al menos 3 personas.', impossible: 'Con estas exclusiones no hay forma de sortear.',
+    'not-drawn': 'Primero hay que sortear.', invalid: 'Revisa el nombre.', busy: 'Intenta otra vez.',
+    'no-such-person': 'Esa persona ya no está.', 'no-such-pair': 'Eso ya no está.',
+  };
+
+  async function send(body) {
+    try {
+      const r = await fetch('/api/amigo-admin', {
+        method: body ? 'POST' : 'GET',
+        headers: { 'content-type': 'application/json', 'x-amigo-key': key },
+        body: body ? JSON.stringify(body) : undefined,
+      });
+      const b = await r.json();
+      if (r.status === 401) return { ok: false, auth: true };
+      if (!r.ok) return { ok: false, error: ERR[b.error] || 'Algo falló. Intenta otra vez.' };
+      return { ok: true, body: b };
+    } catch { return { ok: false, error: 'No hay conexión. Intenta otra vez.' }; }
+  }
+
+  // One request at a time, in order; show the server's state once nothing else is waiting.
+  let chain = Promise.resolve(), pending = 0, resync = false;
+  function api(body) {
+    pending++;
+    chain = chain.then(() => send(body)).then(async (r) => {
+      pending--;
+      if (r.auth) { store.set(null); key = null; st = null; showGuest(); return r; }
+      if (!r.ok) resync = true;
+      if (pending === 0) {
+        if (resync) { resync = false; const g = await send(null); if (g.ok) st = g.body; }
+        else if (r.ok) st = r.body;
+        if (st && key) render();
+      }
+      return r;
+    });
+    return chain;
+  }
+
+  function showGuest() { $('org').hidden = true; $('guest').hidden = false; $('sub').textContent = 'Navidad 2026'; }
+  function showOrg() {
+    $('guest').hidden = true; $('reveal').hidden = true; $('org').hidden = false;
+    $('sub').innerHTML = 'Navidad 2026 <span>· organizar</span>';
+  }
+
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+  const nameOf = (id) => st.people.find((p) => p.id === id)?.name || '';
+  const link = () => location.origin + location.pathname;
+
+  let openId = null;
+  const listOf = (() => {
+    try { const f = new Intl.ListFormat('es', { type: 'conjunction' }); return (a) => f.format(a); } catch { return (a) => a.join(', '); }
+  })();
+  const isPair = ([x, y], a, b) => (x === a && y === b) || (x === b && y === a);
+  const partnersOf = (id) => st.pairs.filter(([a, b]) => a === id || b === id).map(([a, b]) => (a === id ? b : a));
+
+  function toggle(a, b, on) {
+    if (on) st.pairs.push([a, b]);
+    else st.pairs = st.pairs.filter((pr) => !isPair(pr, a, b));
+    st.drawn = false;
+    render();
+    api({ action: on ? 'pair' : 'unpair', a, b }).then((r) => { if (!r.ok && !r.auth) flash('peopleErr', r.error); });
+  }
+
+  function render() {
+    const locked = st.locked, n = st.people.length;
+    if (locked || !st.people.some((p) => p.id === openId)) openId = null;
+    $('count').textContent = n || '';
+    $('addForm').hidden = locked;
+    $('sAgain').hidden = !locked;
+
+    // draw state
+    const ds = $('drawState');
+    ds.className = 'state' + (st.drawn ? ' ok' : '');
+    if (locked) ds.textContent = 'Sorteo cerrado. Ahora envía a cada uno su código.';
+    else if (st.drawn) ds.textContent = 'Sorteado. Nadie sabe quién le tocó a quién, ni tú.';
+    else if (n < 3) ds.textContent = 'Agrega al menos 3 personas.';
+    else ds.textContent = 'Todavía no se ha sorteado.';
+    $('drawActs').hidden = locked;
+    $('drawBtn').textContent = st.drawn ? 'Sortear de nuevo' : 'Sortear';
+    $('drawBtn').disabled = n < 3;
+    $('lockBtn').disabled = !st.drawn;
+    if (locked || !st.drawn) $('lockAsk').hidden = true;
+
+    // keep focus (and a half-typed name) across the redraw
+    const act = document.activeElement, fk = act?.dataset?.k;
+    const typed = act?.classList?.contains('nm') ? [act.value, act.selectionStart, act.selectionEnd] : null;
+
+    const ul = $('people');
+    ul.replaceChildren();
+    if (!n) ul.append(el('li', 'empty', 'Nadie todavía.'));
+    for (const p of st.people) {
+      const open = openId === p.id;
+      const li = el('li', (locked ? 'locked' : '') + (open ? ' open' : ''));
+      const inp = el('input', 'field nm');
+      inp.value = p.name; inp.maxLength = 40; inp.dataset.k = 'nm' + p.id;
+      inp.setAttribute('aria-label', 'Nombre');
+      inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') inp.blur(); if (e.key === 'Escape') { inp.value = p.name; inp.blur(); } });
+      inp.addEventListener('blur', async () => {
+        const v = inp.value.trim();
+        if (!v || v === p.name) { inp.value = p.name; return; }
+        const r = await api({ action: 'rename', id: p.id, name: v });
+        if (!r.ok && !r.auth) flash('peopleErr', r.error);
+      });
+      li.append(inp);
+
+      if (locked) {
+        const cp = el('button', 'btn sm cp', 'Copiar mensaje');
+        cp.type = 'button'; cp.dataset.k = 'cp' + p.id;
+        cp.addEventListener('click', async () => {
+          const text = `¡Hola, ${p.name}! Tu código del amigo secreto es ${p.code}. Míralo aquí: ${link()}`;
+          const ok = await copy(text);
+          cp.textContent = ok ? 'Copiado' : 'No se pudo';
+          setTimeout(() => { cp.textContent = 'Copiar mensaje'; }, 1600);
+        });
+        li.append(el('span', 'cd', p.code), cp, el('span', 'st' + (p.seen ? ' ok' : ''), p.seen ? 'visto' : 'sin ver'));
+        ul.append(li);
+        continue;
+      }
+
+      const ex = partnersOf(p.id);
+      const tg = el('button', 'exbtn' + (ex.length ? ' has' : ''), ex.length ? `no con ${listOf(ex.map(nameOf))}` : 'excluir');
+      tg.type = 'button'; tg.dataset.k = 'ex' + p.id;
+      tg.setAttribute('aria-expanded', String(open));
+      tg.addEventListener('click', () => { openId = open ? null : p.id; render(); });
+      const x = el('button', 'x', '×');
+      x.type = 'button'; x.title = 'Quitar'; x.dataset.k = 'x' + p.id;
+      x.setAttribute('aria-label', `Quitar a ${p.name}`);
+      x.addEventListener('click', async () => { const r = await api({ action: 'remove', id: p.id }); if (!r.ok && !r.auth) flash('peopleErr', r.error); });
+      li.append(tg, x);
+
+      if (open) {
+        const pan = el('div', 'expanel');
+        const lbl = el('p', 'lbl');
+        lbl.append(el('b', '', p.name), n > 1 ? ' no se toca con:' : ': primero agrega más personas.');
+        const chips = el('div', 'chips');
+        for (const q of st.people) {
+          if (q.id === p.id) continue;
+          const on = st.pairs.some((pr) => isPair(pr, p.id, q.id));
+          const c = el('button', 'chip', q.name);
+          c.type = 'button'; c.dataset.k = `c${p.id}${q.id}`;
+          c.setAttribute('aria-pressed', String(on));
+          c.addEventListener('click', () => toggle(p.id, q.id, !on));
+          chips.append(c);
+        }
+        const done = el('button', 'btn soft sm done', 'Listo');
+        done.type = 'button';
+        done.addEventListener('click', () => { openId = null; render(); ul.querySelector(`[data-k="ex${p.id}"]`)?.focus({ preventScroll: true }); });
+        pan.append(lbl, chips, done);
+        li.append(pan);
+      }
+      ul.append(li);
+    }
+
+    if (fk) {
+      const t = ul.querySelector(`[data-k="${fk}"]`);
+      if (t) {
+        if (typed && t.value !== typed[0]) { t.value = typed[0]; }
+        t.focus({ preventScroll: true });
+        if (typed) try { t.setSelectionRange(typed[1], typed[2]); } catch {}
+      }
+    }
+  }
+
+  function flash(id, text) {
+    const e = $(id); e.textContent = text || '';
+    clearTimeout(e._t); e._t = setTimeout(() => { e.textContent = ''; }, 4000);
+  }
+
+  async function copy(text) {
+    try { await navigator.clipboard.writeText(text); return true; } catch {}
+    const t = el('textarea'); t.value = text; t.style.cssText = 'position:fixed;opacity:0;top:0;left:0';
+    document.body.append(t); t.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch {}
+    t.remove(); return ok;
+  }
+
+  $('addForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const names = $('addName').value.split(/[,\n;]/).map((s) => s.trim()).filter(Boolean);
+    if (!names.length) return;
+    for (const name of names) {
+      const r = await api({ action: 'add', name });
+      if (!r.ok) { if (!r.auth) flash('peopleErr', `${name}: ${r.error}`); break; }
+    }
+    $('addName').value = '';
+    $('addName').focus();
+  });
+
+  $('drawBtn').addEventListener('click', async () => {
+    const b = $('drawBtn'); b.disabled = true;
+    const r = await api({ action: 'draw' });
+    if (!r.ok && !r.auth) { flash('drawErr', r.error); b.disabled = false; }
+  });
+  $('lockBtn').addEventListener('click', () => { $('lockAsk').hidden = false; });
+  $('lockNo').addEventListener('click', () => { $('lockAsk').hidden = true; });
+  $('lockYes').addEventListener('click', async () => {
+    const r = await api({ action: 'lock' });
+    $('lockAsk').hidden = true;
+    if (!r.ok && !r.auth) flash('drawErr', r.error);
+  });
+  $('againBtn').addEventListener('click', () => { $('againAsk').hidden = false; });
+  $('againNo').addEventListener('click', () => { $('againAsk').hidden = true; });
+  $('againYes').addEventListener('click', async () => {
+    const r = await api({ action: 'restart' });
+    $('againAsk').hidden = true;
+    if (!r.ok && !r.auth) flash('drawErr', r.error);
+  });
+  $('byeBtn').addEventListener('click', () => { store.set(null); key = null; st = null; showGuest(); scrollTo(0, 0); });
+
+  // refresh who has looked when coming back to the tab
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && key && st?.locked) api(); });
+
+  if (key) { showOrg(); api(); } else showGuest();
+
+  // ---------------- snow ----------------
+  const cv = $('snow'), cx = cv.getContext('2d');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W = 0, H = 0, flakes = [];
+  function size() {
+    const d = Math.min(devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0);
+    const want = Math.round(Math.min(90, W * H / 14000));
+    while (flakes.length < want) flakes.push(flake(true));
+    flakes.length = want;
+  }
+  function flake(any) {
+    return { x: Math.random() * W, y: any ? Math.random() * H : -6, r: 0.6 + Math.random() * 1.8, v: 0.25 + Math.random() * 0.6, p: Math.random() * 6.28, a: 0.25 + Math.random() * 0.45 };
+  }
+  let running = false;
+  function tick() {
+    running = false;
+    cx.clearRect(0, 0, W, H);
+    for (const f of flakes) {
+      f.y += f.v; f.p += 0.012; f.x += Math.sin(f.p) * 0.3;
+      if (f.y > H + 6) Object.assign(f, flake(false));
+      cx.globalAlpha = f.a; cx.beginPath(); cx.arc(f.x, f.y, f.r, 0, 6.283); cx.fillStyle = '#f4efe4'; cx.fill();
+    }
+    go();
+  }
+  function go() { if (!running && !document.hidden) { running = true; requestAnimationFrame(tick); } }
+  size(); addEventListener('resize', size);
+  if (!still) { go(); document.addEventListener('visibilitychange', go); }
+})();
+</script>
+</body>
+</html>
