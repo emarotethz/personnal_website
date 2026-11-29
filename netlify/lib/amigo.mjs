@@ -49,6 +49,33 @@ export async function updateState(store, mutate, attempts = 6) {
 
 export const seenKey = (round, id) => `seen/r${round}/${id}`;
 
+// ---- wish lists ----
+// One sealed blob per person, so they outlive a restart or a restored copy (same ids).
+
+export const WISHES = 3;
+export const MAX_WISH = 200;
+const wishKey = (id) => `wish/${id}`;
+
+export function cleanWishes(v) {
+  if (!Array.isArray(v) || v.length > WISHES) return null;
+  const out = [];
+  for (const w of v) {
+    if (typeof w !== 'string') return null;
+    const s = w.normalize('NFC').replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim();
+    if (s.length > MAX_WISH) return null;
+    out.push(s);
+  }
+  while (out.length < WISHES) out.push('');
+  return out;
+}
+
+export async function readWishes(store, id, env) {
+  const w = unseal(await store.get(wishKey(id), { consistency: 'strong' }), env, `wish:${id}`);
+  return Array.isArray(w) ? w : Array(WISHES).fill('');
+}
+
+export const saveWishes = (store, id, wishes, env) => store.set(wishKey(id), seal(wishes, env, `wish:${id}`));
+
 export async function seenIds(store, state) {
   if (!state.locked) return new Set();
   const { blobs } = await store.list({ prefix: `seen/r${state.round}/` });

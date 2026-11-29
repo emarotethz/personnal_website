@@ -1,13 +1,16 @@
-import { amigoStore, readState, unseal, CODE_RE, RATE_MAX, RATE_MS, ipKey, seenKey } from '../lib/amigo.mjs';
+import { amigoStore, readState, unseal, cleanWishes, readWishes, saveWishes, CODE_RE, RATE_MAX, RATE_MS, ipKey, seenKey } from '../lib/amigo.mjs';
 import { json, fail, readJsonBody, NO_STORE } from '../lib/http.mjs';
 
-// POST { code }: who that code's owner gives a present to, once the draw is closed.
+// POST { code, wishes? }: who that code's owner gives a present to, once the draw is closed,
+// with their wish list and the wish list of the person they give to. With wishes, saves theirs first.
 export default async (req, context) => {
   if (req.method !== 'POST') return fail(405, 'method');
-  const parsed = await readJsonBody(req);
+  const parsed = await readJsonBody(req, 4096);
   if (!parsed.ok) return fail(400, 'invalid');
   const code = String(parsed.body?.code ?? '').replace(/\s/g, '');
   if (!CODE_RE.test(code)) return fail(400, 'invalid');
+  const wishes = parsed.body.wishes === undefined ? null : cleanWishes(parsed.body.wishes);
+  if (parsed.body.wishes !== undefined && !wishes) return fail(400, 'invalid', { field: 'wishes' });
 
   const env = process.env;
   if (!env.AMIGO_SECRET) return fail(503, 'not-configured');
@@ -31,8 +34,10 @@ export default async (req, context) => {
   const draw = unseal(state.draw, env, 'draw');
   if (!draw) return fail(503, 'not-configured');
   const nameOf = (pid) => state.people.find((p) => p.id === pid)?.name || '';
+  if (wishes) await saveWishes(store, id, wishes, env);
+  const [mine, theirs] = await Promise.all([wishes || readWishes(store, id, env), readWishes(store, draw[id], env)]);
   await store.setJSON(seenKey(state.round, id), { at: now });
-  return json({ name: nameOf(id), gives: nameOf(draw[id]) }, { headers: NO_STORE });
+  return json({ name: nameOf(id), gives: nameOf(draw[id]), mine, theirs: theirs.filter(Boolean) }, { headers: NO_STORE });
 };
 
 export const config = { path: '/api/amigo' };

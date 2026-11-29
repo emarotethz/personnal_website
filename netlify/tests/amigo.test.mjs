@@ -11,8 +11,8 @@ async function admin(body, key = KEY) {
   });
   return { status: r.status, body: await r.json() };
 }
-async function look(code, from = ip) {
-  const r = await fetch(`${BASE}/api/amigo`, { method: 'POST', headers: { ...J, 'x-debug-ip': from }, body: JSON.stringify({ code }) });
+async function look(code, from = ip, extra = {}) {
+  const r = await fetch(`${BASE}/api/amigo`, { method: 'POST', headers: { ...J, 'x-debug-ip': from }, body: JSON.stringify({ code, ...extra }) });
   return { status: r.status, body: await r.json() };
 }
 const ids = (v) => Object.fromEntries(v.people.map((p) => [p.name, p.id]));
@@ -168,5 +168,33 @@ s = (await admin({ action: 'restart' })).body;
 await admin({ action: 'draw' });
 s = (await admin({ action: 'lock' })).body;
 check('later codes avoid the restored ones', s.people.some((p) => codes2.includes(p.code) || codes.includes(p.code)), false);
+
+section('[10] wish lists');
+const wish = (code, wishes, from) => look(code, from, { wishes });
+const [w0, w1] = s.people;
+let r = await look(w0.code);
+check('nothing written yet', [r.body.mine, r.body.theirs], [['', '', ''], []]);
+r = await wish(w0.code, ['  Un libro ', '', 'Medias\n   bonitas']);
+check('saved, tidied, in place', [r.status, r.body.mine], [200, ['Un libro', '', 'Medias bonitas']]);
+check('still says who they give to', r.body.gives, (await look(w0.code)).body.gives);
+check('kept', (await look(w0.code)).body.mine, ['Un libro', '', 'Medias bonitas']);
+const giverOf = async (name) => { for (const p of s.people) if ((await look(p.code)).body.gives === name) return p; };
+const g0 = await giverOf(w0.name);
+check('their giver sees it, no blanks', (await look(g0.code)).body.theirs, ['Un libro', 'Medias bonitas']);
+check('one item is fine', (await wish(w1.code, ['Chocolates'])).body.mine, ['Chocolates', '', '']);
+check('accents up to the limit', (await wish(w1.code, ['ñ'.repeat(200), 'é'.repeat(200), '🎁'.repeat(100)])).status, 200);
+check('four items', (await wish(w1.code, ['a', 'b', 'c', 'd'])).body.field, 'wishes');
+check('too long', (await wish(w1.code, ['x'.repeat(201)])).body.field, 'wishes');
+check('not text', (await wish(w1.code, [7])).body.field, 'wishes');
+check('not a list', (await wish(w1.code, 'un libro')).body.field, 'wishes');
+check('wrong code saves nothing', [(await wish(nextBad(), ['Robado'])).body.error, (await look(g0.code)).body.theirs], ['bad-code', ['Un libro', 'Medias bonitas']]);
+check('organizer never sees lists', JSON.stringify((await admin()).body).includes('Un libro'), false);
+check('emptied', (await wish(w0.code, ['', '', ''])).body.mine, ['', '', '']);
+check('giver sees it empty', (await look(g0.code)).body.theirs, []);
+await wish(w0.code, ['Un libro']);
+s = (await admin({ action: 'restart' })).body;
+await admin({ action: 'draw' });
+s = (await admin({ action: 'lock' })).body;
+check('lists outlive a new draw', (await look(s.people.find((p) => p.id === w0.id).code)).body.mine, ['Un libro', '', '']);
 
 finish();
