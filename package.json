@@ -14,7 +14,8 @@
     "test:curve:board": "node netlify/tests/curve-board.test.mjs",
     "test:curve:harness": "node netlify/tests/curve-harness.mjs",
     "test:sine": "node netlify/tests/sine-api.test.mjs",
-    "test:amigo": "node netlify/tests/amigo.test.mjs"
+    "test:amigo": "node netlify/tests/amigo.test.mjs",
+    "amigo:link": "k=$(netlify env:get AMIGO_KEY) && echo \"https://ethanmarot.com/amigo-secreto/#clave=$k\""
   },
   "dependencies": {
     "@netlify/blobs": "^10.7.12",
