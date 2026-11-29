@@ -76,6 +76,47 @@
   .q-hat{fill:var(--red);stroke:var(--ink);stroke-width:1.1;stroke-linejoin:round}
   .q-pom,.q-eye{fill:var(--ink)}
   @keyframes tw{50%{opacity:.3}}
+  /* el burrito sabanero */
+  .q-burro{cursor:pointer}
+  .q-hit{fill:transparent;pointer-events:all}
+  .q-bu{fill:#a59d93;stroke:var(--ink);stroke-width:1.2;stroke-linejoin:round}
+  .q-bu2{fill:#7c756d;stroke:var(--ink);stroke-width:1.1}
+  .q-hoof,.q-nos,.q-eye2{fill:#1f1b18}
+  .q-mz{fill:#e6ddcd}
+  .q-out{fill:none;stroke:var(--ink);stroke-width:1.2;stroke-linejoin:round}
+  .q-mane{fill:#3d3732;stroke:var(--ink);stroke-width:.8;stroke-linejoin:round}
+  .q-tail{fill:none;stroke:var(--ink);stroke-width:1.3;stroke-linecap:round}
+  .q-tuft{fill:#3d3732}
+  .q-smile{fill:none;stroke:#1f1b18;stroke-width:.8;stroke-linecap:round}
+  .q-shine{fill:#fff}
+  .q-blush{fill:var(--red);opacity:.45}
+  .q-earin{fill:none;stroke:#e79a8f;stroke-width:1.3;stroke-linecap:round}
+  .q-blank,.q-scarf{fill:var(--red);stroke:var(--ink);stroke-width:1;stroke-linejoin:round}
+  .q-stripe,.q-band{fill:none;stroke:var(--gold);stroke-width:1.2}
+  .q-band{stroke:var(--red);stroke-width:1.4}
+  .q-pres{fill:var(--green);stroke:var(--ink);stroke-width:1}
+  .q-straw,.q-bell{fill:var(--gold);stroke:var(--ink);stroke-width:.9;stroke-linejoin:round}
+  .q-burro .leg,.q-burro .ear,.q-burro .head,.q-burro .tail{transform-box:fill-box}
+  .q-burro .leg{transform-origin:50% 0}
+  .q-burro.walk .leg{animation:leg .62s ease-in-out infinite alternate}
+  .q-burro.walk .leg.b{animation-delay:-.62s}
+  .q-burro.walk .bod{animation:bob .31s ease-in-out infinite alternate}
+  .q-burro .head{transform-origin:0 100%}
+  .q-burro.walk .head{animation:nod .62s ease-in-out infinite alternate}
+  .q-burro .ear{transform-origin:50% 100%;animation:flick 5s ease-in-out infinite}
+  .q-burro .e2{animation-delay:-2.3s}
+  .q-burro .tail{transform-origin:100% 0;animation:swish 1.8s ease-in-out infinite alternate}
+  .q-burro .hop.up{animation:hop .55s cubic-bezier(.3,.7,.4,1)}
+  .q-note{animation:note 2.6s ease-out forwards}
+  .q-note .nh{fill:var(--gold)}
+  .q-note .ns{fill:none;stroke:var(--gold);stroke-width:1.3}
+  @keyframes leg{from{transform:rotate(17deg)}to{transform:rotate(-17deg)}}
+  @keyframes bob{to{transform:translateY(-1.2px)}}
+  @keyframes nod{to{transform:rotate(4deg)}}
+  @keyframes flick{0%,86%,100%{transform:none}90%{transform:rotate(-14deg)}94%{transform:rotate(6deg)}}
+  @keyframes swish{from{transform:rotate(-10deg)}to{transform:rotate(14deg)}}
+  @keyframes hop{40%{transform:translateY(-14px)}70%{transform:translateY(0)}85%{transform:translateY(-3px)}}
+  @keyframes note{0%{opacity:0;transform:translate(0,0)}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx),-38px)}}
 
   /* ---- header ---- */
   header{display:flex;align-items:flex-end;gap:clamp(16px,3.2vw,40px) 32px;flex-wrap:wrap;padding:22px 0 clamp(20px,2.8vw,36px)}
@@ -99,6 +140,13 @@
   .msg{min-height:1.4em;margin-top:12px;font-size:15px;color:var(--mute)}
   .msg.bad{color:var(--red)}
 
+  /* ---- how it works ---- */
+  .how{list-style:none;counter-reset:how;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 32px;margin-top:30px;padding-top:18px;border-top:1px solid var(--hair)}
+  .how li{counter-increment:how;color:var(--mute);font-size:16px;line-height:1.35}
+  .how li::before{content:counter(how);display:block;color:var(--red);font-size:30px;font-weight:500;letter-spacing:-0.04em;line-height:1;margin-bottom:8px}
+  .how b{color:var(--ink);font-weight:500}
+  @media (max-width:760px){.how{grid-template-columns:1fr;gap:14px}.how li{display:grid;grid-template-columns:28px minmax(0,1fr);align-items:baseline}.how li::before{margin:0;font-size:24px}}
+
   /* ---- code ---- */
   .coderow{display:flex;align-items:flex-end;gap:14px 22px;flex-wrap:wrap}
   #code{--ls:.32em;font:500 clamp(36px,11vw,76px)/1 var(--font);letter-spacing:var(--ls);font-variant-numeric:tabular-nums;width:calc(6 * (1ch + var(--ls)));
@@ -109,18 +157,30 @@
   .coderow .btn{font-size:17px;padding:11px 26px;margin-bottom:10px}
 
   /* ---- reveal ---- */
-  .reveal{text-align:center;padding-top:26px}
+  .reveal{text-align:center;padding-top:26px;overflow:hidden}
+  @supports (overflow:clip){.reveal{overflow:visible;overflow-x:clip}}
   .hi{font-size:clamp(20px,2.6vw,28px);letter-spacing:-0.025em}
   .hi b{font-weight:500}
   .giftwrap{position:relative;width:min(210px,54vw,30vh);margin:10px auto 0}
-  .gift{display:block;width:100%;height:auto;overflow:visible}
-  .gift .lid{transform-box:fill-box;transform-origin:0 100%;transition:transform .9s var(--ease) .35s}
-  .reveal.open .gift .lid{transform:translate(-8px,-24px) rotate(-14deg)}
+  .gift{display:block;width:100%;height:auto;overflow:visible;transform-origin:50% 90%}
+  .reveal.open .gift{animation:shake .8s ease-in-out}
+  .gift .lid{transform-box:fill-box;transform-origin:50% 100%;transition:transform .6s cubic-bezier(.2,.7,.3,1) .8s,opacity .3s ease 1.05s}
+  .reveal.open .gift .lid{transform:translate(-120px,-46px) rotate(-30deg);opacity:0}
+  .gift .jack{transform-box:fill-box;transform-origin:50% 100%;transform:translateY(112px)}
+  .reveal.open .gift .jack{animation:boing 1s linear .85s both}
+  .gift .spring{fill:none;stroke:var(--ink);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+  .confetti{position:absolute;left:50%;top:52%;width:0;height:0;pointer-events:none}
+  .confetti i{position:absolute;left:-3px;top:-2px;width:7px;height:4px;opacity:0;animation:conf 1.7s .85s both}
+  .confetti i.dot{width:5px;height:5px;border-radius:50%}
+  @keyframes shake{10%{transform:rotate(-3deg)}20%{transform:rotate(3deg)}30%{transform:rotate(-4deg) translateY(-2px)}40%{transform:rotate(4deg)}50%{transform:rotate(-5deg) translateY(-3px)}60%{transform:rotate(5deg)}70%{transform:rotate(-6deg) translateY(-4px)}80%{transform:rotate(5deg)}90%{transform:rotate(-2deg)}}
+  @keyframes boing{0%{transform:translateY(112px);animation-timing-function:cubic-bezier(.2,.8,.4,1)}35%{transform:translateY(-10px);animation-timing-function:ease-in-out}52%{transform:translateY(5px) rotate(-6deg);animation-timing-function:ease-in-out}70%{transform:translateY(-3px) rotate(4deg);animation-timing-function:ease-in-out}86%{transform:translateY(1px) rotate(-2deg)}100%{transform:none}}
+  @keyframes conf{0%{opacity:0;transform:translate(0,0) rotate(0);animation-timing-function:cubic-bezier(.15,.6,.35,1)}4%{opacity:1}45%{transform:translate(calc(var(--x) * .6),var(--h)) rotate(calc(var(--r) * .5));animation-timing-function:cubic-bezier(.5,0,.9,.6)}80%{opacity:1}100%{opacity:0;transform:translate(var(--x),calc(var(--h) + 170px)) rotate(var(--r))}}
   .who{font-size:clamp(46px,min(12vw,15vh),140px);font-weight:500;letter-spacing:-0.05em;line-height:.9;color:var(--red);margin-top:14px;overflow-wrap:anywhere;
-    opacity:0;transform:translateY(28px) scale(.92);transition:opacity .6s ease 1s,transform .8s var(--ease) 1s}
+    opacity:0;transform:translateY(28px) scale(.92);transition:opacity .6s ease 1.5s,transform .8s var(--ease) 1.5s}
   .reveal.open .who{opacity:1;transform:none}
-  .shh{margin-top:16px;color:var(--mute);opacity:0;transition:opacity .6s ease 1.6s}
-  .reveal.open .shh{opacity:1}
+  .shh{margin-top:16px;color:var(--mute);opacity:0;transition:opacity .6s ease 2.1s}
+  .joke{margin-top:6px;color:var(--gold);opacity:0;transition:opacity .6s ease 2.6s}
+  .reveal.open .shh,.reveal.open .joke{opacity:1}
   .reveal .btn{margin-top:22px}
 
   /* ---- organizer ---- */
@@ -185,7 +245,9 @@
   }
   @media (prefers-reduced-motion: reduce){
     .quito *{animation:none !important}
-    .gift .lid,.who,.shh{transition:none}
+    .gift .lid,.who,.shh,.joke{transition:none}
+    .reveal.open .gift,.reveal.open .gift .jack{animation:none}
+    .reveal.open .gift .jack{transform:none}
   }
 </style>
 </head>
@@ -242,6 +304,45 @@
 <rect class="q-pom" x="2" y="-56.5" width="13" height="3.2" rx="1.6"/>
 <path class="q-hat" d="M4.5,-40 H14 V-36 H4.5Z M10,-36 h4 l1,9 h-4Z"/>
 </g>
+<g id="notes"></g>
+<g id="burro" class="q-burro" transform="translate(600,300)">
+<g class="hop">
+<rect class="q-hit" x="-30" y="-72" width="72" height="74"/>
+<g class="leg a"><rect class="q-bu2" x="-16.5" y="-17" width="4.6" height="17" rx="1.6"/><rect class="q-hoof" x="-16.5" y="-2.6" width="4.6" height="2.6" rx="1"/></g>
+<g class="leg b"><rect class="q-bu2" x="8.5" y="-17" width="4.6" height="17" rx="1.6"/><rect class="q-hoof" x="8.5" y="-2.6" width="4.6" height="2.6" rx="1"/></g>
+<g class="bod">
+<g class="tail"><path class="q-tail" d="M-19,-26 C-23,-24 -24.5,-20 -24.5,-15.5"/>
+<path class="q-tuft" d="M-24.5,-17 c-2.6,1.8 -2.8,6 0,8 c2.8,-2 2.6,-6.2 0,-8Z"/></g>
+<path class="q-bu" d="M7,-31 C9,-39 13,-44 19,-46.5 L26,-40 C21,-36 18.5,-30 17.5,-23Z"/>
+<path class="q-bu" d="M-20,-24 C-20,-30 -14,-32.5 -6,-32.5 H8 C14,-32.5 18,-29 18,-24 C18,-18 15,-15 9,-15 H-12 C-17,-15 -20,-19 -20,-24Z"/>
+<path class="q-mane" d="M7.5,-31.5 C9,-38 12.5,-43 18,-46.5 L19.5,-44 C15,-41 12.5,-37 11.5,-31.5Z"/>
+<path class="q-blank" d="M-12,-32.3 H5 V-22.5 L2.2,-20.3 L-0.6,-22.5 L-3.4,-20.3 L-6.2,-22.5 L-9,-20.3 L-12,-22.5Z"/>
+<path class="q-stripe" d="M-12,-25.5 H5"/>
+<rect class="q-pres" x="-8.5" y="-42.5" width="11" height="10"/>
+<path class="q-ribbon" d="M-3,-42.5 V-32.5 M-8.5,-37.5 H2.5"/>
+<path class="q-ribbon" d="M-3,-42.5 c-4,-4 -6,-1 -3.5,0 M-3,-42.5 c4,-4 6,-1 3.5,0"/>
+<g class="head">
+<path class="q-bu ear e1" d="M18.5,-49 C14.5,-56 13.5,-62 15.5,-65.5 C18.5,-63.5 21.5,-57 21.5,-50Z"/>
+<path class="q-bu" d="M17,-50 C20,-53.5 25,-53.5 27.5,-50.5 L35.5,-42.5 C38.5,-39.5 37.5,-34 33,-34 C30,-34 28,-35 26,-36.5 L20,-40.5 C16,-42.5 15,-47 17,-50Z"/>
+<path class="q-mz" d="M30.6,-45.5 L35.5,-42.5 C38.5,-39.5 37.5,-34 33,-34 C30.5,-34 28.6,-35 27.2,-36.6 C27.8,-40 29,-43.3 30.6,-45.5Z"/>
+<path class="q-out" d="M17,-50 C20,-53.5 25,-53.5 27.5,-50.5 L35.5,-42.5 C38.5,-39.5 37.5,-34 33,-34 C30,-34 28,-35 26,-36.5 L20,-40.5 C16,-42.5 15,-47 17,-50Z"/>
+<ellipse class="q-nos" cx="35.2" cy="-38.6" rx="0.9" ry="1.2"/>
+<path class="q-smile" d="M31.5,-35.8 q2,1.1 4,-0.2"/>
+<circle class="q-eye2" cx="23.8" cy="-46" r="1.7"/><circle class="q-shine" cx="24.4" cy="-46.6" r="0.55"/>
+<circle class="q-blush" cx="26.6" cy="-41.6" r="1.7"/>
+<g class="ear e2"><path class="q-bu" d="M21.5,-51 C21.5,-58 23.5,-64 26.5,-66 C27.5,-62 26.5,-55.5 24.5,-50Z"/>
+<path class="q-earin" d="M23.2,-53 C23.5,-58 24.5,-61.5 25.8,-63"/></g>
+<path class="q-straw" d="M11.5,-51.5 C15,-49.2 27,-49.2 30.5,-51.5 C27,-54.2 15,-54.2 11.5,-51.5Z"/>
+<path class="q-straw" d="M15.8,-52.2 C15.6,-59 26.4,-59 26.2,-52.2Z"/>
+<path class="q-band" d="M15.9,-54 H26.1"/>
+</g>
+<path class="q-scarf" d="M8.5,-33 C12,-31 16.5,-30.2 19.5,-31.5 L18.5,-27.2 C15,-26 11,-26.8 7.8,-29Z"/>
+<circle class="q-bell" cx="14.5" cy="-24.6" r="2.3"/>
+</g>
+<g class="leg b"><rect class="q-bu" x="-13" y="-17.5" width="4.8" height="17.5" rx="1.6"/><rect class="q-hoof" x="-13" y="-2.7" width="4.8" height="2.7" rx="1"/></g>
+<g class="leg a"><rect class="q-bu" x="11.5" y="-17.5" width="4.8" height="17.5" rx="1.6"/><rect class="q-hoof" x="11.5" y="-2.7" width="4.8" height="2.7" rx="1"/></g>
+</g>
+</g>
 </svg>
   </div>
 
@@ -260,12 +361,23 @@
       </div>
       <p class="msg" id="msg" role="status"></p>
     </form>
+    <ol class="how">
+      <li><span>Escribe el código de 6 números que te mandaron. También puedes pegar el mensaje entero.</span></li>
+      <li><span>Toca <b>Ver</b>. Aparece el nombre de la persona a quien le vas a hacer un regalo.</span></li>
+      <li><span>Es secreto: no se lo cuentes a nadie. Si se te olvida, vuelve con el mismo código.</span></li>
+    </ol>
   </section>
 
   <section class="reveal" id="reveal" hidden>
     <p class="hi">Hola, <b id="rName"></b>. Tu amigo secreto es</p>
     <div class="giftwrap">
+      <div class="confetti" id="confetti"></div>
       <svg class="gift" viewBox="0 -44 200 194" aria-hidden="true">
+        <clipPath id="jclip"><rect x="-60" y="-120" width="320" height="182"/></clipPath>
+        <g clip-path="url(#jclip)"><g class="jack">
+          <path class="spring" d="M100,70 l-10,-4.5 l20,-4.5 l-20,-4.5 l20,-4.5 l-20,-4.5 l20,-4.5 l-10,-4.5"/>
+          <g id="jhead" transform="translate(47,125) scale(2.4)"></g>
+        </g></g>
         <rect x="30" y="62" width="140" height="86" fill="#e4321b" stroke="#f4efe4" stroke-width="2"/>
         <rect x="90" y="62" width="20" height="86" fill="#f2c14e"/>
         <g class="lid">
@@ -277,6 +389,7 @@
     </div>
     <p class="who" id="rWho"></p>
     <p class="shh">Shhh, no le cuentes a nadie.</p>
+    <p class="joke" id="rJoke"></p>
     <button class="btn soft" id="hideBtn" type="button">Ocultar</button>
   </section>
 
@@ -346,6 +459,8 @@
   // Opening the link in a tab that already shows this page only changes the hash.
   addEventListener('hashchange', () => { if (/clave=/.test(location.hash)) location.reload(); });
 
+  const rnd = (a, b) => a + Math.random() * (b - a);
+
   // ---------------- participants ----------------
   const code = $('code'), msg = $('msg');
   const MSG = {
@@ -385,9 +500,32 @@
   });
   function say(t, quiet) { msg.textContent = t; msg.className = quiet ? 'msg' : 'msg bad'; }
 
+  const JOKES = [
+    'Un abrazo no cuenta como regalo.',
+    'Medias no. Bueno, solo si son bonitas.',
+    'Reciclar regalos no vale.',
+    '¿Era quien querías? Disimula.',
+    '¿Sin ideas? Unos pristiños nunca fallan.',
+    'El burrito promete no decir nada.',
+  ];
+  function confetti() {
+    const box = $('confetti');
+    box.textContent = '';
+    if (still) return;
+    const colors = ['#e4321b', '#f2c14e', '#4cb374', '#f4efe4'];
+    for (let i = 0; i < 46; i++) {
+      const c = document.createElement('i'), a = rnd(-Math.PI * 0.95, -Math.PI * 0.05), v = rnd(60, 170);
+      c.style.cssText = `--x:${(Math.cos(a) * v * 1.15).toFixed(0)}px;--h:${(Math.sin(a) * v).toFixed(0)}px;--r:${rnd(-600, 600).toFixed(0)}deg;background:${colors[i % 4]};animation-delay:${rnd(0.85, 0.95).toFixed(2)}s`;
+      if (i % 3 === 0) c.className = 'dot';
+      box.append(c);
+    }
+  }
   function reveal(b) {
     $('rName').textContent = b.name;
     $('rWho').textContent = b.gives;
+    $('rJoke').textContent = JOKES[Math.floor(Math.random() * JOKES.length)];
+    confetti();
+    cheer();
     $('guest').hidden = true;
     const r = $('reveal');
     r.hidden = false; r.classList.remove('open');
@@ -396,7 +534,7 @@
   }
   $('hideBtn').addEventListener('click', () => {
     $('reveal').hidden = true; $('reveal').classList.remove('open');
-    $('rWho').textContent = ''; $('rName').textContent = '';
+    $('rWho').textContent = ''; $('rName').textContent = ''; $('confetti').textContent = '';
     code.value = ''; say('', true);
     $('guest').hidden = false;
   });
@@ -683,6 +821,69 @@
   function go() { if (!running && !document.hidden) { running = true; requestAnimationFrame(tick); } }
   size(); addEventListener('resize', size);
   if (!still) { go(); document.addEventListener('visibilitychange', go); }
+
+  // ---------------- el burrito sabanero ----------------
+  const sky = document.querySelector('.quito'), burro = $('burro'), hopper = burro.querySelector('.hop'), notes = $('notes');
+  const NS = 'http://www.w3.org/2000/svg';
+  // the same face pops out of the present
+  const face = burro.querySelector('.head').cloneNode(true);
+  face.removeAttribute('class');
+  $('jhead').append(face);
+  // What part of the 1200-wide drawing is on screen (narrow screens crop the sides).
+  function onScreen() {
+    const w = sky.clientWidth || 1200, h = sky.clientHeight || 300, v = w / Math.max(w / 1200, h / 300);
+    return [600 - v / 2, 600 + v / 2];
+  }
+  let [x0, x1] = onScreen();
+  addEventListener('resize', () => { [x0, x1] = onScreen(); });
+  let bx = rnd(x0 + 70, x1 - 70), dir = Math.random() < 0.5 ? 1 : -1, mode = 'walk', last = 0;
+  let until = performance.now() + rnd(4000, 9000), nextNote = performance.now() + rnd(1500, 4000);
+  const place = () => burro.setAttribute('transform', `translate(${bx.toFixed(1)},300) scale(${dir},1)`);
+  const NOTE1 = ['M-2.6,0 a2.6,1.9 0 1,0 5.2,0 a2.6,1.9 0 1,0 -5.2,0Z', 'M2.5,0 V-11 q3.5,1.5 4,5'];
+  const NOTE2 = ['M-2.6,0 a2.6,1.9 0 1,0 5.2,0 a2.6,1.9 0 1,0 -5.2,0Z M5.4,-2.5 a2.6,1.9 0 1,0 5.2,0 a2.6,1.9 0 1,0 -5.2,0Z', 'M2.5,0 V-11 L10.5,-13.5 V-2.5'];
+  function note(delay = 0) {
+    setTimeout(() => {
+      const at = document.createElementNS(NS, 'g'), n = document.createElementNS(NS, 'g');
+      at.setAttribute('transform', `translate(${(bx + dir * 30).toFixed(1)},${rnd(236, 244).toFixed(1)}) scale(${rnd(0.8, 1.15).toFixed(2)})`);
+      n.setAttribute('class', 'q-note');
+      n.style.setProperty('--dx', `${(dir * rnd(4, 18)).toFixed(1)}px`);
+      const [h, st] = Math.random() < 0.5 ? NOTE1 : NOTE2;
+      for (const [cls, d] of [['nh', h], ['ns', st]]) {
+        const pth = document.createElementNS(NS, 'path');
+        pth.setAttribute('class', cls); pth.setAttribute('d', d); n.append(pth);
+      }
+      n.addEventListener('animationend', () => at.remove());
+      at.append(n); notes.append(at);
+    }, delay);
+  }
+  function step(t) {
+    const dt = Math.min(50, t - (last || t));
+    last = t;
+    const seen = bx > x0 + 40 && bx < x1 - 40;
+    if (mode === 'walk') {
+      bx += dir * 0.026 * dt;
+      if (dir > 0 ? bx > x1 + 50 : bx < x0 - 50) { mode = 'away'; until = t + rnd(1500, 5000); burro.classList.remove('walk'); }
+      else if (t > until && seen) { mode = 'stop'; until = t + rnd(1800, 4000); burro.classList.remove('walk'); }
+      if (t > nextNote && seen) { note(); nextNote = t + rnd(2500, 6000); }
+    } else if (t > until) {
+      if (mode === 'away' || Math.random() < 0.35) dir = -dir;
+      mode = 'walk'; until = t + rnd(5000, 12000); burro.classList.add('walk');
+    }
+    place();
+    requestAnimationFrame(step);
+  }
+  function hop() {
+    if (still) return;
+    hopper.classList.remove('up');
+    void hopper.getBoundingClientRect();
+    hopper.classList.add('up');
+    note(0); note(160); note(320);
+  }
+  function cheer() { hop(); setTimeout(hop, 700); }
+  hopper.addEventListener('animationend', (e) => { if (e.animationName === 'hop') hopper.classList.remove('up'); });
+  burro.addEventListener('click', hop);
+  if (still) { bx = (x0 + x1) / 2 + 130; dir = -1; place(); }
+  else { burro.classList.add('walk'); place(); requestAnimationFrame(step); }
 })();
 </script>
 </body>
