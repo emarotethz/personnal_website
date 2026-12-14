@@ -2,7 +2,7 @@ import { getStore } from '@netlify/blobs';
 import { createHash, timingSafeEqual } from 'node:crypto';
 import { fail, NO_STORE } from '../lib/http.mjs';
 
-// The photo list for /2026/, only for links that carry CARD_KEY. Without it the page shows no photos,
+// The photo list for /2027/, only for links that carry CARD_KEY. Without it the page shows no photos,
 // and the photos' names (content hashes) can't be guessed.
 const digest = (s) => createHash('sha256').update(String(s)).digest();
 

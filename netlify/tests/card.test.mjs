@@ -1,4 +1,4 @@
-// The /2026/ card's two functions, run in-process against a local Blobs server.
+// The /2027/ card's two functions, run in-process against a local Blobs server.
 import { check, section, finish } from './helpers.mjs';
 import { getStore } from '@netlify/blobs';
 import { BlobsServer } from '@netlify/blobs/server';
@@ -25,7 +25,7 @@ const ask = async (key) => {
   return [r.status, r.headers.get('cache-control')];
 };
 const get = async (name) => {
-  const r = await image(new Request(`http://x/2026/img/${name}`), { params: { name } });
+  const r = await image(new Request(`http://x/2027/img/${name}`), { params: { name } });
   return [r.status, r.headers.get('content-type'), r.headers.get('cache-control'), (await r.arrayBuffer()).byteLength];
 };
 

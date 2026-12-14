@@ -10,35 +10,76 @@
   directory = "netlify/functions"
   node_bundler = "esbuild"
 
-# the /2026/ card in English, French and Spanish: the same page, the address says which language
+# the New Year card: /2027/, and /2027/en, /2027/fr, /2027/es for the same page in English, French and Spanish
+# (the address says which language). The first addresses, under /2026, lead there.
+[[redirects]]
+  from = "/2027/en"
+  to = "/2027/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/2027/en/*"
+  to = "/2027/index.html"
+  status = 200
+
 [[redirects]]
   from = "/2026-en/*"
-  to = "/2026/index.html"
-  status = 200
+  to = "/2027/en"
+  status = 301
 
 [[redirects]]
   from = "/2026-en"
-  to = "/2026-en/"
+  to = "/2027/en"
   status = 301
+
+[[redirects]]
+  from = "/2027/fr"
+  to = "/2027/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/2027/fr/*"
+  to = "/2027/index.html"
+  status = 200
 
 [[redirects]]
   from = "/2026-fr/*"
-  to = "/2026/index.html"
-  status = 200
-
-[[redirects]]
-  from = "/2026-fr"
-  to = "/2026-fr/"
+  to = "/2027/fr"
   status = 301
 
 [[redirects]]
-  from = "/2026-es/*"
-  to = "/2026/index.html"
+  from = "/2026-fr"
+  to = "/2027/fr"
+  status = 301
+
+[[redirects]]
+  from = "/2027/es"
+  to = "/2027/index.html"
   status = 200
 
 [[redirects]]
+  from = "/2027/es/*"
+  to = "/2027/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/2026-es/*"
+  to = "/2027/es"
+  status = 301
+
+[[redirects]]
   from = "/2026-es"
-  to = "/2026-es/"
+  to = "/2027/es"
+  status = 301
+
+[[redirects]]
+  from = "/2026/*"
+  to = "/2027/:splat"
+  status = 301
+
+[[redirects]]
+  from = "/2026"
+  to = "/2027/"
   status = 301
 
 [[redirects]]
@@ -98,22 +139,7 @@
     Cache-Control = "public, max-age=0, must-revalidate"
 
 [[headers]]
-  for = "/2026/*"
-  [headers.values]
-    X-Robots-Tag = "noindex, nofollow"
-
-[[headers]]
-  for = "/2026-en/*"
-  [headers.values]
-    X-Robots-Tag = "noindex, nofollow"
-
-[[headers]]
-  for = "/2026-fr/*"
-  [headers.values]
-    X-Robots-Tag = "noindex, nofollow"
-
-[[headers]]
-  for = "/2026-es/*"
+  for = "/2027/*"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
 

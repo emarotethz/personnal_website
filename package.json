@@ -17,7 +17,7 @@
     "test:amigo": "node netlify/tests/amigo.test.mjs",
     "amigo:link": "k=$(netlify env:get AMIGO_KEY) && echo \"https://ethanmarot.com/amigo-secreto/#clave=$k\"",
     "test:card": "node netlify/tests/card.test.mjs",
-    "card:link": "k=$(netlify env:get CARD_KEY) && echo \"https://ethanmarot.com/2026/#$k\""
+    "card:link": "k=$(netlify env:get CARD_KEY) && echo \"https://ethanmarot.com/2027/#$k\""
   },
   "dependencies": {
     "@netlify/blobs": "^10.7.12",

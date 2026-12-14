@@ -9,7 +9,7 @@
 <meta property="og:title" content="Happy New Year" />
 <meta property="og:description" content="Ethan &amp; Rafa" />
 <meta property="og:type" content="website" />
-<meta property="og:image" content="https://ethanmarot.com/2026/og.png" />
+<meta property="og:image" content="https://ethanmarot.com/2027/og.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
@@ -94,6 +94,15 @@
     .mural { transition: none; }
     .pop, .shade { transition: none; }
   }
+  /* on a computer the whole front fits the window: title, hint, wall and the turn-over button, with no scrolling
+     (sizes follow the window's height as well as its width) */
+  @media (min-width: 641px) {
+    body { padding-block: clamp(14px, 3svh, 56px); }
+    h1 { font-size: clamp(40px, min(7.5vw, 11svh), 120px); }
+    .names { font-size: clamp(20px, min(2.8vw, 4.2svh), 42px); }
+    .mural { max-width: calc((77svh - 152px) * var(--cols) / var(--rows)); }
+    .stage:not(.tall) { width: min(100%, 1000px, calc((94svh - 200px) * 1000 / 784)); }
+  }
 </style>
 </head>
 <body>
@@ -117,9 +126,9 @@
 </button>
 <script>
 (async () => {
-  // The same card in English, French or Spanish: /2026/ and /2026-en/, /2026-fr/, /2026-es/ (the address says which).
+  // The same card in English, French or Spanish: /2027/ and /2027/en, /2027/fr, /2027/es (the address says which).
   { const TX = {"en": {"title": "Happy New Year", "hint": "Squint a little.", "note": ["Wishing you a new year full of", "hugs, high fives and silly faces."], "from": "With love from Ethan & Rafa"}, "fr": {"title": "Bonne année", "hint": "Plissez un peu les yeux.", "note": ["On vous souhaite une année pleine de", "câlins, de high fives et de grimaces."], "from": "Avec tout notre amour, Ethan & Rafa"}, "es": {"title": "Feliz Año Nuevo", "hint": "Entrecierra un poco los ojos.", "note": ["Les deseamos un año lleno de", "abrazos, choques de manos y caras chistosas."], "from": "Con cariño, Ethan & Rafa"}};
-    const lang = (/^\/2026-(en|fr|es)(\/|$)/.exec(location.pathname) || [])[1] || 'en', t = TX[lang], $ = (q) => document.querySelector(q);
+    const lang = (/^\/2027\/(en|fr|es)(\/|$)/.exec(location.pathname) || [])[1] || 'en', t = TX[lang], $ = (q) => document.querySelector(q);
     document.documentElement.lang = lang; document.title = t.title;
     $('header h1').textContent = t.title; $('.hint').textContent = t.hint; $('.from').textContent = t.from;
     document.querySelectorAll('.note span').forEach((el, i) => { el.textContent = t.note[i]; }); }
@@ -169,7 +178,7 @@
   const M = await res.json();
   const mural = document.querySelector('.mural');
   const S = M.grid;
-  const img = (f) => `/2026/img/${f}`;
+  const img = (f) => `/2027/img/${f}`;
 
   // Tiles come from one sprite; a tiny copy stands in if it is slow.
   mural.style.setProperty('--bs', `${S * 100}%`);
