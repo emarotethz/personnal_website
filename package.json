@@ -5,7 +5,7 @@
   "description": "ethanmarot.com static site plus the universal-beat serverless API",
   "scripts": {
     "dev": "netlify dev --offline",
-    "test": "node netlify/tests/scheduler.test.mjs && npm run test:curve && node netlify/tests/api.test.mjs && node netlify/tests/sine-api.test.mjs && node netlify/tests/amigo.test.mjs",
+    "test": "node netlify/tests/scheduler.test.mjs && npm run test:curve && node netlify/tests/api.test.mjs && node netlify/tests/sine-api.test.mjs && node netlify/tests/amigo.test.mjs && node netlify/tests/card.test.mjs",
     "test:scheduler": "node netlify/tests/scheduler.test.mjs",
     "test:api": "node netlify/tests/api.test.mjs",
     "test:curve": "node netlify/tests/curve-net.test.mjs && node netlify/tests/curve-core.test.mjs && node netlify/tests/curve-page.test.mjs",
@@ -15,7 +15,9 @@
     "test:curve:harness": "node netlify/tests/curve-harness.mjs",
     "test:sine": "node netlify/tests/sine-api.test.mjs",
     "test:amigo": "node netlify/tests/amigo.test.mjs",
-    "amigo:link": "k=$(netlify env:get AMIGO_KEY) && echo \"https://ethanmarot.com/amigo-secreto/#clave=$k\""
+    "amigo:link": "k=$(netlify env:get AMIGO_KEY) && echo \"https://ethanmarot.com/amigo-secreto/#clave=$k\"",
+    "test:card": "node netlify/tests/card.test.mjs",
+    "card:link": "k=$(netlify env:get CARD_KEY) && echo \"https://ethanmarot.com/2026/#$k\""
   },
   "dependencies": {
     "@netlify/blobs": "^10.7.12",

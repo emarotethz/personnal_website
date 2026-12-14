@@ -10,6 +10,37 @@
   directory = "netlify/functions"
   node_bundler = "esbuild"
 
+# the /2026/ card in English, French and Spanish: the same page, the address says which language
+[[redirects]]
+  from = "/2026-en/*"
+  to = "/2026/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/2026-en"
+  to = "/2026-en/"
+  status = 301
+
+[[redirects]]
+  from = "/2026-fr/*"
+  to = "/2026/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/2026-fr"
+  to = "/2026-fr/"
+  status = 301
+
+[[redirects]]
+  from = "/2026-es/*"
+  to = "/2026/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/2026-es"
+  to = "/2026-es/"
+  status = 301
+
 [[redirects]]
   from = "/.env"
   to = "/"
@@ -65,6 +96,26 @@
   for = "/vibeulator/index.html"
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/2026/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/2026-en/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/2026-fr/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/2026-es/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
 
 [[headers]]
   for = "/media/*"
