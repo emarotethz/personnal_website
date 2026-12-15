@@ -18,6 +18,7 @@ const store = getStore('card-2026');
 await store.set('0123456789abcdef.webp', new Uint8Array([1, 2, 3]));
 await store.set('tiles-0123456789abcdef.webp', new Uint8Array([4, 5]));
 await store.set('tiles-0123456789abcdef.avif', new Uint8Array([6, 7, 8]));
+await store.set('back-0123456789abcdef.json', new TextEncoder().encode('[{"f":"x"}]'));
 const { default: list } = await import('../functions/card-2026.mjs');
 const { default: image } = await import('../functions/card-2026-img.mjs');
 
@@ -62,6 +63,7 @@ check('sprite as AVIF', await get('tiles-0123456789abcdef.avif'), [200, 'image/a
 check('missing', (await get('fedcba9876543210.webp')).filter((_, i) => i !== 1), [404, 'no-store', 9]);
 check('path tricks', (await get('../manifest.json'))[0], 404);
 check('the list is not a photo', (await get('manifest.json'))[0], 404);
+check('the back photos\' list', await get('back-0123456789abcdef.json'), [200, 'application/json; charset=utf-8', 'public, max-age=31536000, immutable', 11]);
 check('other extension', (await get('0123456789abcdef.png'))[0], 404);
 
 await server.stop();

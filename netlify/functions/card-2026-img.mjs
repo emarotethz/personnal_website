@@ -1,8 +1,9 @@
 import { getStore } from '@netlify/blobs';
 
-// Photos for /2027/ (the New Year 2027 card; the store keeps its first name), kept in Blobs so they stay out of the repo. Names carry a content hash, so they never change.
-const NAME = /^(?:tiles-)?[0-9a-f]{16}\.(webp|avif|jpg)$/;
-const TYPES = { webp: 'image/webp', avif: 'image/avif', jpg: 'image/jpeg' };
+// Photos for /2027/ (the New Year 2027 card; the store keeps its first name), kept in Blobs so they stay out of the repo,
+// and the list of the photos on the card's back (back-<hash>.json). Names carry a content hash, so they never change.
+const NAME = /^(?:tiles-|back-)?[0-9a-f]{16}\.(webp|avif|jpg|json)$/;
+const TYPES = { webp: 'image/webp', avif: 'image/avif', jpg: 'image/jpeg', json: 'application/json; charset=utf-8' };
 const FOREVER = 'public, max-age=31536000, immutable';
 
 export default async (req, context) => {
